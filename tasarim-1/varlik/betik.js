@@ -130,6 +130,30 @@
     d.addEventListener('close', () => b[i].focus());
   });
 
+  // Harita, sekmesi açılınca yüklenir
+  $$('.il-o [role=tablist]').forEach(l => l.addEventListener('sec', () => $$('.il-p:not([hidden]) iframe[data-src]').forEach(f => { f.src = f.dataset.src; delete f.dataset.src; })));
+
+  // Formlar: alanları denetler, e-posta uygulamasında hazır ileti açar
+  $$('.form').forEach(f => {
+    const durum = $('.form-d', f);
+    const bak = x => {
+      const h = x.validity.valid ? '' : x.validity.valueMissing ? L('Bu alanı doldurun.', 'Fill in this field.') : L('Geçerli bir e-posta adresi yazın.', 'Enter a valid e-mail address.');
+      const k = x.closest('.al'); let m = $('.hata', k);
+      if (h && !m) { m = document.createElement('em'); m.className = 'hata'; m.id = 'h-' + x.name; k.append(m); x.setAttribute('aria-describedby', m.id); }
+      if (m) m.textContent = h; x.setAttribute('aria-invalid', !!h); return !h;
+    };
+    $$('input, textarea', f).forEach(x => { x.addEventListener('blur', () => x.value && bak(x)); x.addEventListener('input', () => x.getAttribute('aria-invalid') === 'true' && bak(x)); });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const kotu = $$('input, textarea', f).filter(x => !bak(x));
+      if (kotu.length) { durum.textContent = L('Eksik alanları tamamlayın.', 'Complete the missing fields.'); return kotu[0].focus(); }
+      const b = $('[data-birim]', f), kime = b ? b.value : f.dataset.posta, konu = b ? b.selectedOptions[0].text : `${f.dataset.konu}: ${f.ad.value}`;
+      const g = $$('.al', f).map(k => { const x = $('input, select, textarea', k); return x === b || !x.value ? '' : `${$('span', k).firstChild.textContent.trim()}: ${x.value}`; }).filter(Boolean).join('\n');
+      location.href = `mailto:${kime}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(g)}`;
+      durum.textContent = L(`İletiniz hazır. E-posta uygulamanız açılmadıysa ${kime} adresine yazın.`, `Your message is ready. If your e-mail app did not open, write to ${kime}.`);
+    });
+  });
+
   // Site içi arama
   const ara = $('[data-ara]'), ak = $('input', ara), as = $('.ara-sonuc', ara), ad = $('.ara-durum', ara); let dizin;
   const ciz = () => {

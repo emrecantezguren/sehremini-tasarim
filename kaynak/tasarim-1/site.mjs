@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { KOK, baglam, yaz } from '../ortak.mjs';
 import { ana } from './ana.mjs';
+import { aramaDizini } from './arama.mjs';
 
 const SITE = 'tasarim-1';
 const BURASI = path.join(KOK, 'kaynak', SITE);
@@ -18,6 +19,7 @@ export async function uret() {
     yaz(SITE, b.dosya + 'index.html', ciz(b, ...ek));
     n++;
   }
+  for (const dil of ['tr', 'en']) yaz(SITE, `varlik/arama-${dil}.js`, 'window.ARAMA=' + JSON.stringify(aramaDizini(dil)));
   for (const f of ['stil.css', 'betik.js']) yaz(SITE, 'varlik/' + f, fs.readFileSync(path.join(BURASI, f), 'utf8'));
   return n;
 }
