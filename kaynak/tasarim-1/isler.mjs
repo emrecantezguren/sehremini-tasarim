@@ -67,7 +67,7 @@ ${y.adim ? `<section class="adim"><h2>${t('Süreç', 'The process')}</h2><ol>${y
 ${y.veri ? `<section class="veri"><h2>Marmara OSB</h2><dl>${y.veri.map(([a, e, c, d]) => `<div><dd>${t(a, e)}</dd><dt>${t(c, d)}</dt></div>`).join('')}</dl></section>` : ''}
 <section class="ps"><div class="secme-b"><h2>${t('İlgili projeler', 'Related projects')}</h2><a class="bag" href="${u('projeler?kat=' + y.kat[0])}">${t(kategoriler[y.kat[0]])}</a></div><div class="izgara">${sira.map(p => projeKart(b, p)).join('')}</div></section>
 <a class="sonraki" href="${u('yatirimlar/' + sonra.slug)}">${resim(sonra.g)}<span><small>${t('Sonraki alan', 'Next field')}</small><strong>${t(sonra.ad)}</strong></span></a>`;
-  return sayfa(b, { baslik: t(y.ad), tanim: t(y.ozet), govde, kapakGorsel: y.g });
+  return sayfa(b, { baslik: t(`${y.ad[0]} yatırımları`, `${y.ad[1]} investments`), tanim: t(y.ozet), govde, kapakGorsel: y.g });
 }
 
 // Sektörler: ekranı dörde bölen görsel pano
@@ -85,7 +85,7 @@ ${iz(b, [t('Sektörler', 'Sectors'), u('sektorler')], [t(s.ad)])}
 <section class="serit" data-serit><div class="secme-b"><h2>${t('Bu sektördeki işlerimiz', 'Our work in this sector')}</h2><div class="serit-d"><button type="button" class="ikon-d" data-geri aria-label="${t('Geri', 'Back')}">${ikon.sol}</button><button type="button" class="ikon-d" data-ileri aria-label="${t('İleri', 'Forward')}">${ikon.sag}</button></div></div>
 <ul tabindex="0">${isler.map(p => `<li>${projeKart(b, p, { sizes: '(min-width:900px) 46vw, 84vw' })}</li>`).join('')}</ul></section>
 <nav class="sn" aria-label="${t('Diğer sektörler', 'Other sectors')}">${sektorler.filter(x => x !== s).map(x => `<a href="${u('sektorler/' + x.slug)}">${resim(x.g, { sizes: '33vw' })}<strong>${t(x.ad)}</strong></a>`).join('')}</nav>`;
-  return sayfa(b, { baslik: t(s.ad), tanim: t(s.ozet), govde, acik: true, kapakGorsel: s.g });
+  return sayfa(b, { baslik: t(`${s.ad[0]}, sektörler`, `${s.ad[1]}, sectors`), tanim: t(s.ozet), govde, acik: true, kapakGorsel: s.g });
 }
 
 export const rotalar = () => [['projeler', projeDizini], ...projeler.map(p => ['projeler/' + p.slug, proje, p]), ['yatirimlar', yatirimDizini], ...yatirimlar.map(y => ['yatirimlar/' + y.slug, yatirim, y]), ['sektorler', sektorDizini], ...sektorler.map(s => ['sektorler/' + s.slug, sektor, s])];

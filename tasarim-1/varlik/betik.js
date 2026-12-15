@@ -33,12 +33,12 @@
   // Ana sayfa cephesi
   const c = $('[data-cephe]');
   if (c) {
-    const k = $$('.kanat', c), g = $$('.cephe-g > div', c); let i = 0, z, dur = sakin, ust_ = false;
+    const k = $$('.kanat', c), g = $$('.cephe-g > div', c); const d = $('[data-cephe-dur]', c); let i = 0, z, dur = sakin, ust_ = false;
     const yukle = n => $$('img[data-src]', g[n]).forEach(m => { m.srcset = m.dataset.srcset || ''; m.src = m.dataset.src; m.removeAttribute('data-src'); });
     const git = n => { i = (n + k.length) % k.length; yukle(i); k.forEach((x, j) => x.classList.toggle('on', j === i)); g.forEach((x, j) => x.classList.toggle('on', j === i)); yukle((i + 1) % k.length); kur(); };
-    const kur = () => { clearTimeout(z); c.classList.toggle('durdu', dur || ust_); if (!dur && !ust_) z = setTimeout(() => git(i + 1), 7000); };
+    const kur = () => { clearTimeout(z); c.classList.toggle('durdu', dur); c.classList.toggle('bekle', ust_); if (!dur && !ust_) z = setTimeout(() => git(i + 1), 7000); };
     k.forEach((x, j) => {
-      x.addEventListener('mouseenter', () => { ust_ = true; git(j); });
+      x.addEventListener('mouseenter', () => { if (matchMedia('(hover: none)').matches) { dur = true; d.setAttribute('aria-pressed', true); } else ust_ = true; git(j); });
       x.addEventListener('focusin', () => { ust_ = true; git(j); });
       // Dokunmatikte ilk dokunuş kanadı açar, ikincisi şirkete gider
       x.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && j !== acik) e.preventDefault(); });
@@ -47,7 +47,6 @@
     let acik = 0;
     c.addEventListener('mouseleave', () => { ust_ = false; kur(); });
     c.addEventListener('focusout', e => { if (!c.contains(e.relatedTarget)) { ust_ = false; kur(); } });
-    const d = $('[data-cephe-dur]', c);
     d.addEventListener('click', () => { dur = !dur; ust_ = false; d.setAttribute('aria-pressed', dur); kur(); });
     document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(z) : kur());
     addEventListener('load', () => yukle(1)); kur();
@@ -80,7 +79,7 @@
   // Görseller görünür olunca yukarıdan açılır; ekranda olanlara dokunulmaz
   if (!sakin && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ac'); x.target.classList.remove('ac-bekle'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    $$('.pk-g, .gundem-o img, [data-ac]').forEach(x => { if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('ac-bekle'); io.observe(x.parentElement.matches('.pk, a') ? x : x); } });
+    $$('.pk-g, .gundem-o img').forEach(x => { if (!x.closest('.pl, .serit') && x.getBoundingClientRect().top > innerHeight) { x.classList.add('ac-bekle'); io.observe(x); } });
   }
 
   // Kilometre taşları
