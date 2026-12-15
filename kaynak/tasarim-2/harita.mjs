@@ -9,7 +9,7 @@ const yuzde = ([x, y]) => [(x / H.w * 100).toFixed(2), (y / H.h * 100).toFixed(2
 
 export function haritaCiz(b, { liste = projeler, secili, yakin = true, sinif = '', lejant = true, seviye = 'h3' } = {}) {
   const { t, u } = b, yerli = liste.filter(p => konum[p.slug]), ham = yerli.map(p => yerlestir(konum[p.slug]));
-  const tr = ac(ham, 15.5), mr = ac(ham.map(([x, y]) => [(x - M.x) * M.o, (y - M.y) * M.o]), 24), ilk = secili ?? yerli[0];
+  const tr = ac(ham, 19), mr = ac(ham.map(([x, y]) => [(x - M.x) * M.o, (y - M.y) * M.o]), 27), ilk = secili ?? yerli[0];
   const kart = p => `<a class="hk" href="${u('projeler/' + p.slug)}"><span class="hk-g">${b.resim(p.gorsel[0], { sizes: '360px' })}</span><span class="hk-y"><span>${leke(p.kat)}${t(kategoriler[p.kat])}</span><${seviye}>${t(p.ad)}</${seviye}><span>${[yer(p), p.yil].filter(Boolean).join(', ')}</span></span></a>`;
   const kat = Object.entries(kategoriler).filter(([k]) => liste.some(p => p.kat === k));
   return `<div class="hr ${sinif}" data-harita>

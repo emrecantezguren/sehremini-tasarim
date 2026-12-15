@@ -18,7 +18,7 @@ const cizim = {
   vakif(b, s) {
     const { t, resim, kok } = b, g = yolla(1400, 820), d = yolla(390, 820);
     return `${plan(b, { sinif: 'plan-y', genis: [1400, 820, g.x(930, 860, g.y(560, 520, 'a', 'b'), g.y(300, 350, 'l', 'c'))], dar: [390, 820, d.y(290, 270, 'a', d.y(470, 490, 'l', d.x(205, 185, 'b', 'c')))],
-      parsel: { a: { g: 'vakif-2', oncelik: true }, b: { g: 'vakif-1' }, c: { g: 'vakif-3' }, l: { sinif: 'p-acik p-vl', yw: 380, yh: 150, bosluk: 50, mw: 300, mh: 120, ic: `<img src="${kok}ortak/logo/ersoy-vakfi.svg" alt="Ersoy Eğitim Kültür ve Sanat Vakfı">` } } })}
+      parsel: { a: { g: 'vakif-2', oncelik: true }, b: { g: 'vakif-1' }, c: { g: 'vakif-3' }, l: { sinif: 'p-acik p-vl', yw: 380, yh: 150, bosluk: 50, mw: 345, mh: 120, ic: `<img src="${kok}ortak/logo/ersoy-vakfi.svg" alt="Ersoy Eğitim Kültür ve Sanat Vakfı">` } } })}
 ${U(b, s)}<section class="va"><h1>${t(s.ozet)}</h1>${metin(b, s.metin)}</section>
 <section class="va-k"><h2>${t('Vakıf yönetimi', 'Foundation board')}</h2><table><tbody>${s.kurul.map(([ad, a, e]) => `<tr><th scope="row">${ad}</th><td>${t(a, e)}</td></tr>`).join('')}</tbody></table><address>${s.adres}<a class="bag" href="mailto:${s.eposta}">${s.eposta}</a></address></section>`;
   },

@@ -213,6 +213,7 @@ address { font-style: normal; margin-bottom: 24px; line-height: 1.6; } address s
 .alt-menu li a { display: block; padding: 4px 0; line-height: 1.4; }
 .alt-logo { padding: clamp(24px, 4vw, 60px) var(--kenar) 0; color: var(--beyaz); }
 .alt-son { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px var(--kenar) 30px; font-size: .9rem; }
+.alt-gec { display: flex; flex-wrap: wrap; gap: 6px 32px; }
 
 /* ---- Arama ---- */
 .ara { border: 0; padding: 28px var(--kenar) 48px; margin: 0; width: 100%; max-width: 100%; max-height: 100dvh; background: var(--beyaz); color: var(--komur); overflow: auto; }

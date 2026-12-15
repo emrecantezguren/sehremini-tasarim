@@ -17,14 +17,16 @@ h1, h2, p, ul, figure { margin: 0; padding: 0; } ul { list-style: none; } img { 
 header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--kenar); } header img { height: 40px; width: auto; } header p { color: var(--celik); }
 h1 { font-size: clamp(2.2rem, 5vw, 5rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.03em; line-height: 1.04; padding: clamp(28px, 5vw, 72px) var(--kenar) clamp(28px, 4vw, 56px); max-width: 17ch; box-sizing: content-box; text-wrap: balance; }
 .kart { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); margin: 0 var(--kenar); background: #fff; }
-.on { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--komur); } .on > img, .on iframe { position: absolute; top: 0; left: 0; } .on > img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .on iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .6s; } .on iframe.hazir { opacity: 1; }
+.on { position: relative; overflow: hidden; background: var(--komur); } .on::before { content: ""; display: block; padding-top: 62.5%; } .on > img, .on iframe { position: absolute; top: 0; left: 0; } .on > img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .on iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .6s; } .on iframe.hazir { opacity: 1; }
 .tel { position: absolute; right: 4%; bottom: 7%; width: 17%; border: 5px solid #000; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 50px -10px rgb(0 0 0 / .65); transition: transform .5s cubic-bezier(.2, .7, .1, 1); } .kart:hover .tel { transform: translateY(-10px); }
 .on a { position: absolute; inset: 0; z-index: 2; }
 .yazi { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px); } .yazi h2 { font-size: clamp(1.9rem, 3vw, 3rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.025em; line-height: 1.08; } .yazi h2 small { display: block; font-size: 1rem; letter-spacing: 0; font-weight: 500; font-stretch: 100%; color: var(--celik); margin-bottom: 8px; } .yazi > p { margin-top: 16px; } .yazi ul { margin: 20px 0 32px; } .yazi li { border-top: 1px solid var(--cizgi); padding: 10px 0; }
 .dugme { margin-top: auto; align-self: flex-start; background: var(--amber); font-weight: 600; padding: 17px 30px; line-height: 1.2; transition: background .25s, color .25s; } .dugme:hover { background: var(--komur); color: #fff; } .ing { margin-top: 18px; align-self: flex-start; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.sirada { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px var(--kenar) clamp(56px, 8vw, 120px); } .sirada li { border: 1px solid #c9ccd1; padding: clamp(24px, 3vw, 48px); } .sirada strong { display: block; font-size: clamp(1.4rem, 2vw, 2rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.02em; line-height: 1.2; } .sirada span { color: var(--celik); }
+.kart + .kart { margin-top: clamp(20px, 2.6vw, 44px); }
+.sirada { margin: clamp(20px, 2.6vw, 44px) var(--kenar) clamp(56px, 8vw, 120px); } .sirada li { border: 1px solid #c9ccd1; padding: clamp(24px, 3vw, 48px); } .sirada strong { display: block; font-size: clamp(1.4rem, 2vw, 2rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.02em; line-height: 1.2; } .sirada span { color: var(--celik); }
 footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; color: var(--celik); font-size: .95rem; }
-@media (max-width: 899px) { .kart, .sirada { grid-template-columns: 1fr; } header p { display: none; } .dugme { margin-top: 0; } .tel { border-width: 3px; border-radius: 12px; } }
+@media (max-width: 1199px) { .kart { grid-template-columns: 1fr; } }
+@media (max-width: 899px) { header p { display: none; } .dugme { margin-top: 0; } .tel { border-width: 3px; border-radius: 12px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
 </style>
 </head>
@@ -38,14 +40,20 @@ footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; co
     <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>46 proje, 6 şirket, 2 iştirak</li><li>Çizilen ve yapılan bina karşılaştırması</li></ul>
     <a class="dugme" href="tasarim-1/">Tasarımı incele</a><a class="ing" href="tasarim-1/en/">İngilizce sürüm</a></div>
 </article>
-<ul class="sirada"><li><strong>Tasarım 2</strong><span>Sırada</span></li><li><strong>Tasarım 3</strong><span>Sırada</span></li></ul>
+<article class="kart">
+  <div class="on" data-canli="tasarim-2/"><img src="gorsel/tasarim-2-masaustu.webp" alt="2. tasarımın ana sayfası, masaüstü görünümü" width="1440" height="900" loading="lazy"><div class="tel" aria-hidden="true"><img src="gorsel/tasarim-2-mobil.webp" alt="" width="390" height="844" loading="lazy"></div><a href="tasarim-2/" aria-label="2. tasarımı aç" tabindex="-1"></a></div>
+  <div class="yazi"><h2><small>Tasarım 2</small>Pafta</h2><p>Ana sayfa bir imar planı gibi parsellere ayrılır, her şirket kendi parselinde durur. Beyaz zemin, petrol yeşili, solda sabit menü.</p>
+    <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>Projeler Türkiye haritası üzerinde</li><li>Her şirket sayfası ayrı düzende</li></ul>
+    <a class="dugme" href="tasarim-2/">Tasarımı incele</a><a class="ing" href="tasarim-2/en/">İngilizce sürüm</a></div>
+</article>
+<ul class="sirada"><li><strong>Tasarım 3</strong><span>Sırada</span></li></ul>
 </main>
 <footer>© 2026 Nex Yazılım</footer>
 <script>
 // Geniş ekranda afişin yerini sayfanın canlı hali alır
 addEventListener('load', () => { if (innerWidth < 900) return; document.querySelectorAll('[data-canli]').forEach(k => {
   const f = document.createElement('iframe'); f.src = k.dataset.canli; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
-  const o = () => { f.style.transform = `scale(${k.clientWidth / 1440})`; }; o(); addEventListener('resize', o);
+  const o = () => { f.style.transform = `scale(${Math.max(k.clientWidth / 1440, k.clientHeight / 900)})`; }; o(); addEventListener('resize', o);
   f.onload = () => setTimeout(() => f.classList.add('hazir'), 400); k.insertBefore(f, k.querySelector('.tel'));
 }); });
 </script>

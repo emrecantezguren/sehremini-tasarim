@@ -64,7 +64,11 @@
       kat.innerHTML = '<i class="leke"></i>'; kat.firstChild.style.setProperty('--r', a.style.getPropertyValue('--r')); kat.append(a.dataset.kat);
     };
     h.goster = goster;
-    ig.forEach(a => { a.addEventListener('mouseenter', () => fare.matches && goster(a)); a.addEventListener('focus', () => goster(a)); a.addEventListener('click', e => { if (!fare.matches && !a.secildi) { e.preventDefault(); ig.forEach(x => { x.secildi = false; }); a.secildi = true; goster(a); } }); });
+    // Sık bölgelerde imlece (ya da parmağa) en yakın işaret seçilir; dokununca kart değişir, kart projeyi açar
+    const hz = $('.hr-z', h), enYakin = e => { let iyi = null, u = 26; ig.forEach(a => { if (a.classList.contains('sol') || getComputedStyle(a).visibility === 'hidden') return; const r = a.getBoundingClientRect(), m = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (m < u) { u = m; iyi = a; } }); return iyi; };
+    hz.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const a = enYakin(e); hz.style.cursor = a ? 'pointer' : ''; if (a) goster(a); });
+    hz.addEventListener('click', e => { if (!e.detail) return; const a = enYakin(e); if (!a) return; e.preventDefault(); if (fare.matches) location.href = a.href; else goster(a); });
+    ig.forEach(a => a.addEventListener('focus', () => a.matches(':focus-visible') && goster(a)));
     const suz = kt => { lj.forEach(d => d.setAttribute('aria-pressed', d.dataset.kat === kt)); ig.forEach(a => a.classList.toggle('sol', !!kt && a.dataset.k !== kt)); const i = ig.find(a => !a.classList.contains('sol')); if (i && $('.ig.on', h)?.classList.contains('sol')) goster(i); };
     h.suz = suz;
     if (!h.closest('[data-projeler]')) lj.forEach(d => d.addEventListener('click', () => suz(d.getAttribute('aria-pressed') === 'true' ? '' : d.dataset.kat)));

@@ -1,25 +1,28 @@
 # Şehremini Grup · web sitesi tasarımları
 
-Şehremini Grup için hazırlanan üç web sitesi tasarımı. Üçü de aynı içeriği kullanır, birbirine seçim sayfasından bağlanır.
+Şehremini Grup için hazırlanan üç web sitesi tasarımı. Üçü de aynı içeriği kullanır, birbirine hem seçim sayfasından hem de altbilgideki “Bu sayfayı Tasarım …’de gör” bağlantısından geçilir.
 
 | Tasarım | Klasör | Durum |
 |---|---|---|
 | 1 · Cephe | `tasarim-1/` | sunuma hazır, 91 sayfa × 2 dil |
-| 2 | `tasarim-2/` | sırada |
+| 2 · Pafta | `tasarim-2/` | sunuma hazır, 91 sayfa × 2 dil |
 | 3 | `tasarim-3/` | sırada |
 
 ## Yapı
 
 - `ortak/veri/` iki dilli (TR/EN) içerik: şirketler, projeler, haberler, kurumsal metinler
 - `ortak/gorsel/` optimize edilmiş görseller (`ad-1.webp` büyük, `ad-1-k.webp` küçük)
+- `ortak/veri/konum.mjs`, `turkiye.json`, `kure.json` harita verisi (sınırlar: Natural Earth, kamu malı)
 - `ortak/logo/` grup ve şirket logoları
+- `kaynak/ortak-betik.js` 2. tasarımdan itibaren ortak davranışlar: seçim kutusu, karşılaştırma, görsel büyütme, form, arama
 - `kaynak/tasarim-N/` her tasarımın şablonları, stil ve betikleri
 - `tasarim-N/` üretilen site (elle düzenlenmez)
 
 ## Üretme
 
 ```bash
-node kaynak/uret.mjs
+node kaynak/uret.mjs      # hepsi
+node kaynak/uret.mjs 2    # yalnızca 2. tasarım
 ```
 
 Bağımlılık yoktur, Node 20+ yeterlidir. Yerelde bakmak için:
@@ -41,6 +44,7 @@ python3 -m http.server 4173
 - **Devam eden projeler:** Marmara OSB, Gelin Damat, Burdur GES ve ACS Marmara tesisi "devam ediyor" varsayıldı.
 - **Burdur GES gücü:** Haberde 50 MWm, katalogda 116 MWe geçiyor. İki sayfada kaynaktaki hali duruyor.
 - **Düzeltilen site verileri:** Akyurt GES 42,18 ha yerine 4,22 ha; Tokat Hali 5.432,35 m² yerine 96.480 m²; Seddülbahir'in işvereni Kıyı Emniyeti.
+- **Haritadaki proje yerleri:** İlçe düzeyinde, elle girildi; parsel konumu değildir. Gelin Damat'ın yeri kaynaklarda yok, bu yüzden haritada görünmez.
 - **Görseller:** Katalogdaki rüzgâr, güneş, baraj, vakıf ve kariyer fotoğraflarının bir bölümü stok görünüyor; lisansı sorulmalı. Yönetim kurulu portreleri gelmedi.
 - **Logo:** Vektör dosya gelmedi. `sehremini-grup.svg`, katalogdaki logonun üzerine ölçülerek yeniden çizildi; özgün vektör gelince değiştirilmeli.
 - **İngilizce metinler:** Çeviridir, şirket onayı gerekir.
