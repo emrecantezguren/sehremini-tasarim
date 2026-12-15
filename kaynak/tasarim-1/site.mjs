@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { KOK, baglam, yaz } from '../ortak.mjs';
+import { ana } from './ana.mjs';
+
+const SITE = 'tasarim-1';
+const BURASI = path.join(KOK, 'kaynak', SITE);
+
+export async function uret() {
+  const rotalar = [['', ana]];
+  for (const f of ['kurumsal', 'sirketler', 'isler', 'diger']) {
+    const d = path.join(BURASI, f + '.mjs');
+    if (fs.existsSync(d)) rotalar.push(...(await import(d)).rotalar());
+  }
+  let n = 0;
+  for (const dil of ['tr', 'en']) for (const [yol, ciz, ...ek] of rotalar) {
+    const b = baglam(dil, yol);
+    yaz(SITE, b.dosya + 'index.html', ciz(b, ...ek));
+    n++;
+  }
+  for (const f of ['stil.css', 'betik.js']) yaz(SITE, 'varlik/' + f, fs.readFileSync(path.join(BURASI, f), 'utf8'));
+  return n;
+}

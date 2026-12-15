@@ -156,11 +156,11 @@ export const kilometreTaslari = [
 ];
 
 export const yatirimlar = [
-  { slug: 'proje-gelistirme', ad: ['Proje Geliştirme', 'Project Development'], g: 'samsun-canik-donusum-1', sirket: ['sehremini-proje'], kat: ['donusum', 'imar', 'kiyi'],
+  { slug: 'proje-gelistirme', ad: ['Proje Geliştirme', 'Project Development'], g: 'tokat-hal-2', sirket: ['sehremini-proje'], kat: ['donusum', 'imar', 'kiyi'],
     ozet: ['Arsadan ruhsata kadar yatırımın bütün hazırlığını tek ekip yürütür.', 'One team handles all the groundwork of an investment, from land to permit.'],
     metin: [['Projeye ilişkin tüm yatırım süreçlerini yönetme ve hizmet sunma imkânına sahibiz. Bu sayede kamu kurumlarına ve işverenlere hem süreci hem de maliyeti azaltma imkânı sunuyoruz.', 'We are able to manage every investment process of a project and to provide the related services. That lets us offer public institutions and clients a shorter process at a lower cost.'], ['Mülkiyet yapısına göre finansman kararlarını yönlendiriyor, mevcut imar durumuna ve gelişme kararlarına bakarak alanlara yeni işlevler kazandırıyoruz.', 'We guide financing decisions according to the ownership structure and, looking at the current zoning and development decisions, give sites new functions.']],
     adim: [['Mülkiyet ve piyasa araştırması','Ownership and market research'],['Hâlihazır harita ve zemin etüdü','Base map and geotechnical survey'],['İmar planı ve kurum onayları','Zoning plan and approvals'],['İmar uygulaması','Land readjustment'],['Mimari ve mühendislik projesi','Architectural and engineering design']] },
-  { slug: 'insaat', ad: ['İnşaat', 'Construction'], g: 'santiye-1', sirket: ['sehremini-yapi'], kat: ['idari', 'saglik'],
+  { slug: 'insaat', ad: ['İnşaat', 'Construction'], g: 'santiye-2', sirket: ['sehremini-yapi'], kat: ['idari', 'saglik'],
     ozet: ['Şehremini Yapı ile yapım ve taahhüt işlerini üstleniyoruz.', 'Through Şehremini Yapı we take on construction and contracting.'],
     metin: [['2017 yılından bu yana geliştirdiğimiz projelerde yüklenici olarak da yer alıyoruz. Üstyapı, tadilat, restorasyon ve iç mimari imalat işlerini Şehremini Yapı yürütüyor.', 'Since 2017 we have also acted as contractor on the projects we develop. Şehremini Yapı carries out new buildings, refurbishment, restoration and interior works.']] },
   { slug: 'sanayi', ad: ['Sanayi', 'Industry'], g: 'marmara-osb-1', sirket: ['acs-marmara', 'sehremini-proje'], kat: ['sanayi'],
