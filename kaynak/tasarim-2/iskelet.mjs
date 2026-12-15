@@ -69,7 +69,7 @@ function antet(b) {
   ${iletisim.ofisler.map(o => `<address><strong>${t(o.ad)}</strong><span>${o.adres}</span><a href="tel:${o.tel[0].replace(/ /g, '')}">${o.tel[0]}</a></address>`).join('')}
   <nav class="an-m" aria-label="${t('Alt menü', 'Footer menu')}"><ul>${menu(b).map(m => `<li><a href="${m.h}">${m.ad}</a></li>`).join('')}</ul></nav>
   <div class="an-s"><a href="mailto:info@sehreminiproje.com.tr">info@sehreminiproje.com.tr</a><a href="${kok}ortak/dosya/sehremini-grup-katalog.pdf">${t('Kurumsal katalog (PDF, 8,5 MB)', 'Corporate catalogue (PDF, 8.5 MB)')}</a></div>
-  <div class="an-t"><span>© 2026 Şehremini Grup</span><a href="${kok}tasarim-1/${b.dosya}">${t('Bu sayfayı Tasarım 1’de gör', 'See this page in Design 1')}</a><a href="${kok}">${t('Tasarım seçimine dön', 'Back to the design selection')}</a></div>
+  <div class="an-t"><span>© 2026 Şehremini Grup</span><a href="${kok}tasarim-1/${b.dosya}">${t('Bu sayfayı Tasarım 1’de gör', 'See this page in Design 1')}</a><a href="${kok}tasarim-3/${b.dosya}">${t('Tasarım 3’te gör', 'See it in Design 3')}</a><a href="${kok}">${t('Tasarım seçimine dön', 'Back to the design selection')}</a></div>
 </div></footer>`;
 }
 

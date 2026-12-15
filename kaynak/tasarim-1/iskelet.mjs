@@ -88,7 +88,7 @@ function alt(b, M) {
     </nav>
   </div>
   <div class="alt-logo">${LOGO}</div>
-  <div class="alt-son"><p>© 2026 Şehremini Grup</p><p class="alt-gec"><a href="${kok}tasarim-2/${b.dosya}">${t('Bu sayfayı Tasarım 2’de gör', 'See this page in Design 2')}</a><a href="${kok}">${t('Tasarım seçimine dön', 'Back to the design selection')}</a></p></div>
+  <div class="alt-son"><p>© 2026 Şehremini Grup</p><p class="alt-gec"><a href="${kok}tasarim-2/${b.dosya}">${t('Bu sayfayı Tasarım 2’de gör', 'See this page in Design 2')}</a><a href="${kok}tasarim-3/${b.dosya}">${t('Tasarım 3’te gör', 'See it in Design 3')}</a><a href="${kok}">${t('Tasarım seçimine dön', 'Back to the design selection')}</a></p></div>
 </footer>`;
 }
 

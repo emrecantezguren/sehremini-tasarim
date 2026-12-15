@@ -23,7 +23,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 5rem); font-stretch: 112%; font-weight: 560; 
 .yazi { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px); } .yazi h2 { font-size: clamp(1.9rem, 3vw, 3rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.025em; line-height: 1.08; } .yazi h2 small { display: block; font-size: 1rem; letter-spacing: 0; font-weight: 500; font-stretch: 100%; color: var(--celik); margin-bottom: 8px; } .yazi > p { margin-top: 16px; } .yazi ul { margin: 20px 0 32px; } .yazi li { border-top: 1px solid var(--cizgi); padding: 10px 0; }
 .dugme { margin-top: auto; align-self: flex-start; background: var(--amber); font-weight: 600; padding: 17px 30px; line-height: 1.2; transition: background .25s, color .25s; } .dugme:hover { background: var(--komur); color: #fff; } .ing { margin-top: 18px; align-self: flex-start; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .kart + .kart { margin-top: clamp(20px, 2.6vw, 44px); }
-.sirada { margin: clamp(20px, 2.6vw, 44px) var(--kenar) clamp(56px, 8vw, 120px); } .sirada li { border: 1px solid #c9ccd1; padding: clamp(24px, 3vw, 48px); } .sirada strong { display: block; font-size: clamp(1.4rem, 2vw, 2rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.02em; line-height: 1.2; } .sirada span { color: var(--celik); }
+main { padding-bottom: clamp(56px, 8vw, 120px); }
 footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; color: var(--celik); font-size: .95rem; }
 @media (max-width: 1199px) { .kart { grid-template-columns: 1fr; } }
 @media (max-width: 899px) { header p { display: none; } .dugme { margin-top: 0; } .tel { border-width: 3px; border-radius: 12px; } }
@@ -46,14 +46,19 @@ footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; co
     <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>Projeler Türkiye haritası üzerinde</li><li>Her şirket sayfası ayrı düzende</li></ul>
     <a class="dugme" href="tasarim-2/">Tasarımı incele</a><a class="ing" href="tasarim-2/en/">İngilizce sürüm</a></div>
 </article>
-<ul class="sirada"><li><strong>Tasarım 3</strong><span>Sırada</span></li></ul>
+<article class="kart">
+  <div class="on" data-canli="tasarim-3/"><img src="gorsel/tasarim-3-masaustu.webp" alt="3. tasarımın ana sayfası, masaüstü görünümü" width="1440" height="900" loading="lazy"><div class="tel" aria-hidden="true"><img src="gorsel/tasarim-3-mobil.webp" alt="" width="390" height="844" loading="lazy"></div><a href="tasarim-3/" aria-label="3. tasarımı aç" tabindex="-1"></a></div>
+  <div class="yazi"><h2><small>Tasarım 3</small>Ufuk</h2><p>Sayfa gökyüzü, menü zemindir. Binalar kendi fotoğrafından ayrılıp ufka basar, her şirkette günün başka bir saati yaşanır.</p>
+    <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>46 proje tek bir şehir siluetinde</li><li>Menü ekranın altında, panelleri yerden yükselir</li></ul>
+    <a class="dugme" href="tasarim-3/">Tasarımı incele</a><a class="ing" href="tasarim-3/en/">İngilizce sürüm</a></div>
+</article>
 </main>
 <footer>© 2026 Nex Yazılım</footer>
 <script>
 // Geniş ekranda afişin yerini sayfanın canlı hali alır
 addEventListener('load', () => { if (innerWidth < 900) return; document.querySelectorAll('[data-canli]').forEach(k => {
   const f = document.createElement('iframe'); f.src = k.dataset.canli; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
-  const o = () => { f.style.transform = `scale(${Math.max(k.clientWidth / 1440, k.clientHeight / 900)})`; }; o(); addEventListener('resize', o);
+  const o = () => { const b = k.clientWidth / 1440; f.style.height = k.clientHeight / b + 'px'; f.style.transform = `scale(${b})`; }; o(); addEventListener('resize', o);
   f.onload = () => setTimeout(() => f.classList.add('hazir'), 400); k.insertBefore(f, k.querySelector('.tel'));
 }); });
 </script>
