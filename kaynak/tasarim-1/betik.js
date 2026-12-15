@@ -73,8 +73,8 @@
 
   // Yatırım alanları: satır ile görsel eşleşir
   $$('[data-alanlar]').forEach(a => {
-    const s = $$('a[data-i]', a), g = $$('.alanlar-g > div', a);
-    s.forEach((x, j) => ['mouseenter', 'focus'].forEach(o => x.addEventListener(o, () => { s.forEach((y, m) => y.classList.toggle('on', m === j)); g.forEach((y, m) => y.classList.toggle('on', m === j)); })));
+    const s = $$('[data-i]', a), g = $$('.alanlar-g > div', a);
+    s.forEach((x, j) => [x.matches('summary') ? 'click' : 'mouseenter', 'focus'].forEach(o => x.addEventListener(o, () => { s.forEach((y, m) => y.classList.toggle('on', m === j)); g.forEach((y, m) => y.classList.toggle('on', m === j)); })));
   });
 
   // Görseller görünür olunca yukarıdan açılır; ekranda olanlara dokunulmaz
@@ -82,6 +82,53 @@
     const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ac'); x.target.classList.remove('ac-bekle'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
     $$('.pk-g, .gundem-o img, [data-ac]').forEach(x => { if (x.getBoundingClientRect().top > innerHeight) { x.classList.add('ac-bekle'); io.observe(x.parentElement.matches('.pk, a') ? x : x); } });
   }
+
+  // Kilometre taşları
+  const ts = $('[data-taslar]');
+  if (ts) {
+    const a = $$('article', ts), d = $$('.cetvel-i button', ts); let i = 0;
+    const git = n => { i = (n + a.length) % a.length; a.forEach((x, j) => x.classList.toggle('on', j === i)); d.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); };
+    d.forEach((x, j) => x.addEventListener('click', () => git(j)));
+    $('[data-geri]', ts).addEventListener('click', () => git(i - 1)); $('[data-ileri]', ts).addEventListener('click', () => git(i + 1));
+    addEventListener('keydown', e => { if (e.target.closest('dialog, input, select, textarea')) return; if (e.key === 'ArrowRight') git(i + 1); if (e.key === 'ArrowLeft') git(i - 1); });
+    let x0; ts.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); ts.addEventListener('touchend', e => { const f = e.changedTouches[0].clientX - x0; if (Math.abs(f) > 50) git(i + (f < 0 ? 1 : -1)); });
+  }
+
+  // Yatay şeritler
+  $$('[data-serit]').forEach(s => { const u = $(':scope > ul', s), k = y => u.scrollBy({ left: y * (u.children[0].offsetWidth + 16), behavior: sakin ? 'auto' : 'smooth' }); $('[data-geri]', s).addEventListener('click', () => k(-1)); $('[data-ileri]', s).addEventListener('click', () => k(1)); });
+
+  // Proje dizini: süzgeç adres çubuğuyla eşleşir
+  const pd = $('[data-projeler]');
+  if (pd) {
+    const f = $('form', pd), pl = $('.pl', pd), li = $$('li', pl), du = $('.suz-s', pd), bos = $('.bos', pd);
+    li.forEach(x => { x.a = duz(x.dataset.a); });
+    const suz = yaz => {
+      const v = Object.fromEntries(new FormData(f)), q = duz(v.ara.trim()).split(/\s+/).filter(Boolean); let n = 0;
+      li.forEach(x => { const g = (!v.durum || x.dataset.d === v.durum) && (!v.kat || x.dataset.k === v.kat) && q.every(w => x.a.includes(w)); x.hidden = !g; n += g; });
+      pl.classList.toggle('suzulu', n < li.length); bos.hidden = n > 0; du.textContent = L(`${n} proje`, `${n} project${n === 1 ? '' : 's'}`);
+      if (yaz) { const p = new URLSearchParams(Object.entries(v).filter(([, d]) => d)); if (pl.classList.contains('liste')) p.set('gorunum', 'liste'); history.replaceState(null, '', p.size ? '?' + p : location.pathname); }
+    };
+    const gor = g => { pl.classList.toggle('liste', g === 'liste'); $$('[data-gorunum]', pd).forEach(b => b.setAttribute('aria-pressed', b.dataset.gorunum === g)); };
+    const oku = () => { const p = new URLSearchParams(location.search); $$('[name=durum]', f).forEach(r => { r.checked = r.value === (p.get('durum') || ''); }); f.kat.value = p.get('kat') || ''; f.ara.value = p.get('ara') || ''; gor(p.get('gorunum') === 'liste' ? 'liste' : 'izgara'); suz(false); };
+    f.addEventListener('input', () => suz(true));
+    $$('[data-gorunum]', pd).forEach(b => b.addEventListener('click', () => { gor(b.dataset.gorunum); suz(true); }));
+    $('[data-temizle]', pd).addEventListener('click', () => { f.reset(); suz(true); });
+    addEventListener('popstate', oku); oku();
+  }
+
+  // Görsel büyütme
+  $$('[data-galeri]').forEach(g => {
+    const b = $$('[data-buyut]', g); if (!b.length) return;
+    const ok = (y, e, a) => `<button type="button" ${e} aria-label="${a}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${y}"/></svg></button>`;
+    const d = document.createElement('dialog'); d.className = 'buyut'; d.setAttribute('aria-label', L('Görsel', 'Image'));
+    d.innerHTML = ok('m5 5 14 14M19 5 5 19', 'data-kapat', L('Kapat', 'Close')) + (b.length > 1 ? ok('M20 12H4m7-7-7 7 7 7', 'data-geri', L('Önceki', 'Previous')) + ok('M4 12h16m-7-7 7 7-7 7', 'data-ileri', L('Sonraki', 'Next')) : '') + '<img alt=""><p aria-live="polite"></p>';
+    document.body.append(d); let i = 0; const im = $('img', d);
+    const git = n => { i = (n + b.length) % b.length; im.src = b[i].dataset.buyut; im.alt = $('img', b[i]).alt; $('p', d).textContent = b.length > 1 ? `${i + 1} / ${b.length}` : ''; };
+    b.forEach((x, j) => x.addEventListener('click', () => { git(j); d.showModal(); }));
+    d.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) { if (e.target !== im) d.close(); } else if ('kapat' in t.dataset) d.close(); else git(i + ('ileri' in t.dataset ? 1 : -1)); });
+    d.addEventListener('keydown', e => { if (e.key === 'ArrowRight') git(i + 1); if (e.key === 'ArrowLeft') git(i - 1); });
+    d.addEventListener('close', () => b[i].focus());
+  });
 
   // Site içi arama
   const ara = $('[data-ara]'), ak = $('input', ara), as = $('.ara-sonuc', ara), ad = $('.ara-durum', ara); let dizin;
