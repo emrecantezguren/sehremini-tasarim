@@ -14,9 +14,6 @@ export const ikon = {
   sol: ik('<path d="M20 12H4m7-7-7 7 7 7"/>'), sag: ik('<path d="M4 12h16m-7-7 7 7-7 7"/>'), uc: ik('<path d="m9 5 7 7-7 7"/>', 18), dis: ik('<path d="M7 17 17 7M9 7h8v8"/>', 18),
 };
 
-// Lejant renkleri: imar planı gösterimlerinden türetildi (sarı konut, mor sanayi, turuncu turizm…)
-export const renk = { saglik: '#4fb0d0', idari: '#2f6bb0', kultur: '#a5693c', turizm: '#e8832f', donusum: '#e6bb2e', kiyi: '#159a93', enerji: '#74a13d', sanayi: '#8a59a9', imar: '#4a5f63' };
-export const leke = k => `<i class="leke" style="--r:${renk[k]}"></i>`;
 
 export const sirketGorsel = { proje: 'aybu-yasam-merkezi-1', yapi: 'ic-mimari-1', enerji: 'enerji-1', acs: 'acs-marmara-tesisi-2', global: 'tokat-hal-10', enr: 'enr-1' };
 export const kurumsalSayfalar = [
@@ -53,13 +50,13 @@ function lejant(b, M) {
   <nav class="lej-m" aria-label="${t('Ana menü', 'Main menu')}"><ul>${M.map((m, i) => `
     <li${m.alt ? ' data-ucan' : ''}${bol === m.yol ? ' class="bu"' : ''}><div class="lej-s"><a href="${m.h}"${b.yol === m.yol ? ' aria-current="page"' : ''}>${m.ad}</a>${m.alt ? `<button type="button" aria-expanded="false" aria-controls="u-${i}" aria-label="${kacis(m.ad)}: ${t('alt sayfalar', 'sub-pages')}">${ikon.uc}</button>` : ''}</div>
       ${m.alt && bol === m.yol && m.yol !== 'projeler' ? `<ul class="lej-a">${m.alt.filter(a => a.y).map(a => `<li><a href="${a.h}"${b.yol.startsWith(a.y) ? ' aria-current="page"' : ''}>${a.ad}</a></li>`).join('')}</ul>` : ''}
-      ${m.alt ? `<div class="ucan" id="u-${i}"><p class="ucan-ad">${m.ad}</p><ul>${m.alt.map(a => `<li><a href="${a.h}" data-g="${b.src(a.g, 1)}">${a.k ? leke(a.k) : ''}<span>${a.ad}${a.not ? `<small>${a.not}</small>` : ''}</span></a></li>`).join('')}</ul><div class="ucan-g"><img data-src="${b.src(m.alt[0].g, 1)}" alt="" width="640" height="420"></div></div>` : ''}</li>`).join('')}
+      ${m.alt ? `<div class="ucan" id="u-${i}"><p class="ucan-ad">${m.ad}</p><ul>${m.alt.map(a => `<li><a href="${a.h}" data-g="${b.src(a.g, 1)}"><span>${a.ad}${a.not ? `<small>${a.not}</small>` : ''}</span></a></li>`).join('')}</ul><div class="ucan-g"><img data-src="${b.src(m.alt[0].g, 1)}" alt="" width="640" height="420"></div></div>` : ''}</li>`).join('')}
   </ul></nav>
   <a class="lej-t" href="tel:+903124661418">+90 312 466 14 18</a>
   <div class="lej-e">${dilSec(b)}<button class="ikon-d" type="button" data-ara-ac aria-label="${t('Sitede ara', 'Search the site')}">${ikon.ara}</button><button class="menu-d" type="button" data-menu-ac aria-expanded="false" aria-controls="mobil-menu"><span class="gizli">${t('Menü', 'Menu')}</span><i></i><i></i></button></div>
 </header>
 <div class="mobil" id="mobil-menu" hidden><nav aria-label="${t('Mobil menü', 'Mobile menu')}">
-  ${M.map(m => m.alt ? `<details name="mobil"><summary>${m.ad}</summary><ul><li><a href="${m.h}">${t('Genel bakış', 'Overview')}</a></li>${m.alt.map(a => `<li><a href="${a.h}">${a.k ? leke(a.k) : ''}${a.ad}</a></li>`).join('')}</ul></details>` : `<a class="tek" href="${m.h}">${m.ad}</a>`).join('\n  ')}
+  ${M.map(m => m.alt ? `<details name="mobil"><summary>${m.ad}</summary><ul><li><a href="${m.h}">${t('Genel bakış', 'Overview')}</a></li>${m.alt.map(a => `<li><a href="${a.h}">${a.ad}</a></li>`).join('')}</ul></details>` : `<a class="tek" href="${m.h}">${m.ad}</a>`).join('\n  ')}
 </nav></div>`;
 }
 
@@ -136,7 +133,7 @@ export function plan(b, { genis, dar, parsel, sinif = '', zemin = '', etiket = '
 
 export function projeKart(b, p, { sizes = '(min-width:1100px) 28vw, 100vw', h = 'h3', sinif = '' } = {}) {
   const { t, u, resim } = b;
-  return `<a class="pk ${sinif}" href="${u('projeler/' + p.slug)}"><span class="pk-g">${resim(p.gorsel[0], { sizes })}</span><span class="pk-y"><${h}>${t(p.ad)}</${h}><span>${leke(p.kat)}${[yer(p), p.yil].filter(Boolean).join(', ') || t(kategoriler[p.kat])}</span></span></a>`;
+  return `<a class="pk ${sinif}" href="${u('projeler/' + p.slug)}"><span class="pk-g">${resim(p.gorsel[0], { sizes })}</span><span class="pk-y"><${h}>${t(p.ad)}</${h}><span>${[yer(p), p.yil].filter(Boolean).join(', ') || t(kategoriler[p.kat])}</span></span></a>`;
 }
 
 export const ciftler = { 'tokat-aile-hizmet-binasi': [1, 7], 'rtuk-istanbul': [7, 8], 'pazarcik-devlet-hastanesi': [1, 11] };

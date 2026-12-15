@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { sirketler, istirakler, projeler, surdurulebilirlik, kacis } from '../ortak.mjs';
-import { sayfa, iz, plan, projeKart, kiyas, sirketGorsel, logo, metin, renk, P, S } from './iskelet.mjs';
-import { haritaCiz, H as TR, yuzde } from './harita.mjs';
+import { sayfa, iz, plan, projeKart, kiyas, sirketGorsel, logo, metin, P, S } from './iskelet.mjs';
+import { haritaCiz, zemin, yuzde } from './harita.mjs';
 import { santral, yerlestir } from '../../ortak/veri/konum.mjs';
 import { yolla } from './parsel.mjs';
 
@@ -31,7 +31,7 @@ const diger = (b, s) => {
 function proje(b, s) {
   const { t, u } = b, g = yolla(1400, 900), d = yolla(390, 1060), h = s.hizmetler, isler = projeler.filter(p => p.sirket.includes('proje'));
   const gr = ['marmara-osb-1', 'emirdag-devlet-hastanesi-1', 'samsun-canik-donusum-1', 'restorasyon-2', 'etut-1'];
-  const rk = { ...renk, egitim: '#d0ab8c' }, dagilim = [[62000, ['Sağlık yapıları', 'Healthcare'], 'saglik'], [43000, ['Müze ve kültür', 'Museums and culture'], 'kultur'], [13500, ['Eğitim', 'Education'], 'egitim'], [13000, ['İdari yapılar', 'Administration'], 'idari']], top = 131500, sy = n => n.toLocaleString(b.dil === 'tr' ? 'tr-TR' : 'en-GB');
+  const rk = { saglik: '#103840', kultur: '#3f6f78', egitim: '#84a8ad', idari: '#bcd0d3' }, dagilim = [[62000, ['Sağlık yapıları', 'Healthcare'], 'saglik'], [43000, ['Müze ve kültür', 'Museums and culture'], 'kultur'], [13500, ['Eğitim', 'Education'], 'egitim'], [13000, ['İdari yapılar', 'Administration'], 'idari']], top = 131500, sy = n => n.toLocaleString(b.dil === 'tr' ? 'tr-TR' : 'en-GB');
   return `${plan(b, { sinif: 'plan-y', genis: [1400, 900, g.y(500, 440, g.x(560, 510, 'h', g.x(1010, 1050, 's0', 's1')), g.x(430, 470, 's2', g.x(930, 900, 's3', 's4')))], dar: [390, 1060, d.y(290, 265, 'h', d.y(550, 575, 's0', d.y(800, 780, d.x(200, 185, 's1', 's2'), d.x(190, 205, 's3', 's4'))))],
     parsel: { h: { sinif: 'p-koyu', ust: true, yw: 440, yh: 300, bosluk: 46, mw: 320, mh: 190, mbosluk: 22, ic: `<h1>${t(s.ad)}</h1><span>${t(s.ozet)}</span>` }, ...Object.fromEntries(h.map((x, i) => ['s' + i, { h: '#hizmet-' + (i + 1), g: gr[i], ad: t(x.ad), yw: [380, 260, 340, 380, 340][i], yh: 80, mw: i ? 140 : 300, mh: i ? 80 : 40, oncelik: i < 2 }])) } })}
 ${izS(b, s)}${kimlik(b, s, [[t('Tamamlanan proje', 'Completed projects'), isler.filter(p => p.durum === 'tamam').length]])}
@@ -59,8 +59,8 @@ function enerji(b, s) {
   const { t, u, resim, dil } = b, sayi = x => parseFloat(x[2].replace(',', '.')), yaz = x => dil === 'tr' ? x[2] : x[2].replace(',', '.'), isler = projeler.filter(p => p.kat === 'enerji');
   return `<section class="ek">${resim('ayas-101-ges-1', { oncelik: true })}<div>${izS(b, s)}<h1>${t(s.ad)}</h1><p>${t(s.ozet)}</p></div></section>
 ${kimlik(b, s, [[t('Hizmet verilen güç', 'Capacity served'), '~700 MWe']])}
-<section class="es" data-santral><h2>${t('Hizmet verdiğimiz büyük santraller', 'Major plants we have served')}</h2><div class="es-h"><svg viewBox="0 0 ${TR.w} ${TR.h}" aria-hidden="true"><path d="${TR.d}"/></svg>${s.tesisler.map((x, i) => { const [a, c] = yuzde(yerlestir(santral[i])); return `<i style="left:${a}%;top:${c}%;width:${(Math.sqrt(sayi(x) / 128) * 13).toFixed(2)}%"></i>`; }).join('')}</div>
-<ol>${s.tesisler.map(x => `<li tabindex="0"><strong>${t(x[0])}</strong><span>${yaz(x)}</span><small>${t(x[1])}, ${x[3]}</small></li>`).join('')}</ol><p class="ince">${t('Dairelerin alanı santralin gücüyle orantılıdır.', 'Circle areas are proportional to plant capacity.')}</p></section>
+<section class="es" data-santral><h2>${t('Hizmet verdiğimiz büyük santraller', 'Major plants we have served')}</h2><div class="es-h">${zemin()}${s.tesisler.map((x, i) => { const [a, c] = yuzde(yerlestir(santral[i])); return `<i style="--x:${a}%;--y:${c}%;--h:${(sayi(x) * .105).toFixed(2)}" aria-hidden="true"><b>${yaz(x).replace(/\s*MW.*/, '')}<small> MWe</small></b></i>`; }).join('')}</div>
+<ol>${s.tesisler.map(x => `<li tabindex="0"><strong>${t(x[0])}</strong><span>${yaz(x)}</span><small>${t(x[1])}, ${x[3]}</small></li>`).join('')}</ol><p class="ince">${t('İğnelerin boyu santralin gücüyle orantılıdır.', 'Pin heights are proportional to plant capacity.')}</p></section>
 <section class="ad6"><h2>${t('Arsadan şebekeye altı iş', 'Six tasks from land to grid')}</h2><ol>${s.hizmetler.map(h => `<li>${t(h.ad)}</li>`).join('')}</ol></section>
 <section class="ep"><div class="ha-b"><h2>${t('Enerji projeleri', 'Energy projects')}</h2><a class="bag" href="${u('projeler?kat=enerji')}">${t(`${isler.length} projenin tamamı`, `All ${isler.length} projects`)}</a></div><div class="ep-i">${['kangal-res', 'burdur-ges', 'manavgat-biyogaz', 'moran-hes'].map(x => projeKart(b, P(x), { sizes: '(min-width:1100px) 38vw, 100vw' })).join('')}</div></section>`;
 }

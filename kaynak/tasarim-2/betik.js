@@ -61,15 +61,18 @@
     const goster = a => {
       if (a.classList.contains('on')) return; ig.forEach(x => x.classList.toggle('on', x === a));
       k.href = a.href; im.removeAttribute('srcset'); im.src = a.dataset.g; ad.textContent = a.dataset.ad; yer.textContent = a.dataset.yer;
-      kat.innerHTML = '<i class="leke"></i>'; kat.firstChild.style.setProperty('--r', a.style.getPropertyValue('--r')); kat.append(a.dataset.kat);
+      kat.textContent = a.dataset.kat;
     };
     h.goster = goster;
+    // Süzülünce ildeki boncuklar yeniden dizilir
+    const etiket = $$('.ig-il', h), sira = ig.map(a => [a, +a.style.getPropertyValue('--k')]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+    h.diz = () => { const n = {}; sira.forEach(a => { if (a.classList.contains('sol')) return; const i = a.dataset.il; n[i] = n[i] || 0; a.style.setProperty('--k', n[i]++); }); etiket.forEach(e => { const k = n[e.dataset.il] || 0; e.classList.toggle('sol', !k); if (k) { e.style.setProperty('--k', k); $('small', e).textContent = k; } }); };
     // Sık bölgelerde imlece (ya da parmağa) en yakın işaret seçilir; dokununca kart değişir, kart projeyi açar
     const hz = $('.hr-z', h), enYakin = e => { let iyi = null, u = 26; ig.forEach(a => { if (a.classList.contains('sol') || getComputedStyle(a).visibility === 'hidden') return; const r = a.getBoundingClientRect(), m = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (m < u) { u = m; iyi = a; } }); return iyi; };
     hz.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const a = enYakin(e); hz.style.cursor = a ? 'pointer' : ''; if (a) goster(a); });
-    hz.addEventListener('click', e => { if (!e.detail) return; const a = enYakin(e); if (!a) return; e.preventDefault(); if (fare.matches) location.href = a.href; else goster(a); });
+    hz.addEventListener('click', e => { if (!e.detail) return; const a = enYakin(e); if (!a) return; e.preventDefault(); if (!fare.matches) goster(a); else if (e.metaKey || e.ctrlKey) open(a.href); else location.href = a.href; });
     ig.forEach(a => a.addEventListener('focus', () => a.matches(':focus-visible') && goster(a)));
-    const suz = kt => { lj.forEach(d => d.setAttribute('aria-pressed', d.dataset.kat === kt)); ig.forEach(a => a.classList.toggle('sol', !!kt && a.dataset.k !== kt)); const i = ig.find(a => !a.classList.contains('sol')); if (i && $('.ig.on', h)?.classList.contains('sol')) goster(i); };
+    const suz = kt => { lj.forEach(d => d.setAttribute('aria-pressed', d.dataset.kat === kt)); ig.forEach(a => a.classList.toggle('sol', !!kt && a.dataset.k !== kt)); h.diz(); const i = ig.find(a => !a.classList.contains('sol')); if (i && $('.ig.on', h)?.classList.contains('sol')) goster(i); };
     h.suz = suz;
     if (!h.closest('[data-projeler]')) lj.forEach(d => d.addEventListener('click', () => suz(d.getAttribute('aria-pressed') === 'true' ? '' : d.dataset.kat)));
     $$('[data-yakin]', h).forEach(d => d.addEventListener('click', () => { h.classList.toggle('marmara', !!d.dataset.yakin); $$('[data-yakin]', h).forEach(x => x.setAttribute('aria-pressed', x === d)); if (d.dataset.yakin) sh.scrollLeft = 0; }));
@@ -84,7 +87,7 @@
       const v = Object.fromEntries(new FormData(f)), q = duz(v.ara.trim()).split(/\s+/).filter(Boolean); let n = 0; const var_ = new Set();
       li.forEach(x => { const g = (!v.durum || x.dataset.d === v.durum) && (!kat || x.dataset.k === kat) && q.every(w => x.a.includes(w)); x.hidden = !g; n += g; if (g) var_.add(x.dataset.s); });
       gr.forEach(g => { g.hidden = !$('li:not([hidden])', g); }); lj.forEach(d => d.setAttribute('aria-pressed', d.dataset.kat === kat));
-      $$('.ig', h).forEach(a => a.classList.toggle('sol', !var_.has(a.pathname.split('/').at(-2)))); const ilk = $('.ig:not(.sol)', h); if (ilk && $('.ig.on', h).classList.contains('sol')) h.goster(ilk);
+      $$('.ig', h).forEach(a => a.classList.toggle('sol', !var_.has(a.pathname.split('/').at(-2)))); h.diz(); const ilk = $('.ig:not(.sol)', h); if (ilk && $('.ig.on', h).classList.contains('sol')) h.goster(ilk);
       bos.hidden = n > 0; du.textContent = L(`${n} proje`, `${n} project${n === 1 ? '' : 's'}`); $('[data-temizle]', pd).hidden = n === li.length;
       if (yaz) { const p = new URLSearchParams(Object.entries({ kat, ...v }).filter(([, d]) => d)); history.replaceState(null, '', p.size ? '?' + p : location.pathname); }
     };

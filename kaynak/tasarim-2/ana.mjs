@@ -1,5 +1,5 @@
 import { projeler, yatirimlar, haberler, sirketler, tarih } from '../ortak.mjs';
-import { sayfa, plan, P, S, sirketGorsel, yer, leke, kiyas, ciftler } from './iskelet.mjs';
+import { sayfa, plan, P, S, sirketGorsel, yer, kiyas, ciftler } from './iskelet.mjs';
 import { haritaCiz } from './harita.mjs';
 
 const ilSayisi = new Set(projeler.map(p => p.il).filter(Boolean)).size;

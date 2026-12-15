@@ -1,5 +1,5 @@
 import { sirketler, projeler, yatirimlar, sektorler, kategoriler, gorseller, kacis } from '../ortak.mjs';
-import { sayfa, iz, plan, adaCiz, projeKart, kiyas, ciftler, yer, leke, logo, metin, P, S } from './iskelet.mjs';
+import { sayfa, iz, plan, adaCiz, projeKart, kiyas, ciftler, yer, logo, metin, P, S } from './iskelet.mjs';
 import { haritaCiz, yuzde } from './harita.mjs';
 import { konum, yerlestir } from '../../ortak/veri/konum.mjs';
 import { yolla } from './parsel.mjs';
@@ -16,7 +16,7 @@ function projeDizini(b) {
   <form class="suz" role="search"><label class="al"><span>${t('Durum', 'Status')}</span><select name="durum"><option value="" data-say="${projeler.length}">${t('Tümü', 'All')}</option>${Object.entries(durumAd).map(([k, a]) => `<option value="${k}" data-say="${projeler.filter(p => p.durum === k).length}">${t(a)}</option>`).join('')}</select></label><label class="al"><span>${t('Proje, şehir ya da işveren', 'Project, city or client')}</span><input type="search" name="ara" autocomplete="off"></label></form></div>
   ${haritaCiz(b, { secili: P('samsun-canik-donusum'), seviye: 'h2' })}
   <div class="pd-s"><p class="suz-s" role="status">${t(`${projeler.length} proje`, `${projeler.length} projects`)}</p><button type="button" class="bag" data-temizle hidden>${t('Süzgeci temizle', 'Clear filters')}</button></div>
-  ${Object.entries(kategoriler).map(([k, a]) => `<section class="gr"><h2>${leke(k)}${t(a)}</h2><ul class="n${projeler.filter(p => p.kat === k).length}">${projeler.filter(p => p.kat === k).map(p => `<li data-d="${p.durum}" data-k="${k}" data-s="${u('projeler/' + p.slug).split('/').filter(Boolean).at(-1)}" data-a="${kacis([t(p.ad), p.resmi, p.il, p.ilce, p.isveren && t(p.isveren), p.yil, t(a)].filter(Boolean).join(' '))}"><a href="${u('projeler/' + p.slug)}"><span class="gr-g${gorseller[p.gorsel[0]].t === 'p' ? ' cizim' : ''}">${b.resim(p.gorsel[0], { sizes: '(min-width:1100px) 40vw, (min-width:640px) 45vw, 92vw' })}</span><h3>${t(p.ad)}</h3><span>${yazi(b, p)}</span></a></li>`).join('')}</ul></section>`).join('\n  ')}
+  ${Object.entries(kategoriler).map(([k, a]) => `<section class="gr"><h2>${t(a)}</h2><ul class="n${projeler.filter(p => p.kat === k).length}">${projeler.filter(p => p.kat === k).map(p => `<li data-d="${p.durum}" data-k="${k}" data-s="${u('projeler/' + p.slug).split('/').filter(Boolean).at(-1)}" data-a="${kacis([t(p.ad), p.resmi, p.il, p.ilce, p.isveren && t(p.isveren), p.yil, t(a)].filter(Boolean).join(' '))}"><a href="${u('projeler/' + p.slug)}"><span class="gr-g${gorseller[p.gorsel[0]].t === 'p' ? ' cizim' : ''}">${b.resim(p.gorsel[0], { sizes: '(min-width:1100px) 40vw, (min-width:640px) 45vw, 92vw' })}</span><h3>${t(p.ad)}</h3><span>${yazi(b, p)}</span></a></li>`).join('')}</ul></section>`).join('\n  ')}
   <div class="bos" hidden><p>${t('Bu seçime uyan proje yok.', 'No projects match this selection.')}</p><button type="button" class="dugme" data-temizle2>${t('Süzgeci temizle', 'Clear filters')}</button></div>
 </section>`;
   return sayfa(b, { baslik: t('Projeler', 'Projects'), tanim: t(`Şehremini Grup’un ${projeler.length} projesi: sağlık, kıyı, enerji, sanayi, turizm ve kentsel dönüşüm.`, `${projeler.length} projects by Şehremini Grup in healthcare, coast, energy, industry, tourism and urban renewal.`), govde });
@@ -25,7 +25,7 @@ function projeDizini(b) {
 // Proje anteti: çizim paftasındaki bilgi kutusu, konum haritasıyla
 function kunye(b, p) {
   const { t, u } = b, k = konum[p.slug], [x, y] = k ? yuzde(yerlestir(k)) : [];
-  const K = [[t('Yer', 'Location'), yer(p)], [t('Yıl', 'Year'), p.yil], [t('Alan', 'Area'), p.alan && t(p.alan)], [t('Güç', 'Capacity'), p.guc], [t('İşveren', 'Client'), p.isveren && t(p.isveren)], [t('Kategori', 'Category'), `${leke(p.kat)}<a href="${u('projeler?kat=' + p.kat)}">${t(kategoriler[p.kat])}</a>`], [t('Durum', 'Status'), t(durumAd[p.durum])],
+  const K = [[t('Yer', 'Location'), yer(p)], [t('Yıl', 'Year'), p.yil], [t('Alan', 'Area'), p.alan && t(p.alan)], [t('Güç', 'Capacity'), p.guc], [t('İşveren', 'Client'), p.isveren && t(p.isveren)], [t('Kategori', 'Category'), `<a href="${u('projeler?kat=' + p.kat)}">${t(kategoriler[p.kat])}</a>`], [t('Durum', 'Status'), t(durumAd[p.durum])],
     [t('Şirket', 'Company'), p.sirket.map(S).map(s => `<a href="${u('sirketler/' + s.slug)}">${t(s.ad)}</a>`).join(', ')], ...p.kunye.map(([k, v]) => [cumle(t(k), b.dil), t(v)]).filter(([, v]) => !p.alan || v !== t(p.alan))].filter(([, v]) => v);
   return `<div class="pa">${k ? `<a class="pa-h" href="${u('projeler')}" aria-label="${t('Bütün projeleri haritada gör', 'See all projects on the map')}"><span><img src="${b.site}varlik/turkiye.svg" alt="" width="1200" height="520"><i style="left:${x}%;top:${y}%"></i></span></a>` : ''}<dl>${K.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
 }

@@ -24,6 +24,6 @@ export async function uret() {
   const oku = p => fs.readFileSync(path.join(BURASI, p), 'utf8');
   yaz(SITE, 'varlik/stil.css', oku('stil.css'));
   yaz(SITE, 'varlik/betik.js', oku('../ortak-betik.js') + oku('betik.js'));
-  yaz(SITE, 'varlik/turkiye.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.w} ${H.h}"><path fill="#cddcde" d="${H.d}"/></svg>`);
+  yaz(SITE, 'varlik/turkiye.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.w} ${H.h}"><defs><path id="t" d="${H.d}"/></defs><g fill="none" stroke-linejoin="round">${[[40, '#dde8e9'], [35, '#f2f6f6'], [20, '#cbdbdd'], [14, '#f2f6f6']].map(([k, r]) => `<use href="#t" stroke="${r}" stroke-width="${k}"/>`).join('')}</g><use href="#t" fill="#cddcde"/></svg>`);
   return n;
 }

@@ -1,6 +1,6 @@
 import { surdurulebilirlik, kariyer as KR, iletisim as IL, sirketler, kacis } from '../ortak.mjs';
 import { sayfa, iz, plan, projeKart, metin, P } from './iskelet.mjs';
-import { H as TR, yuzde } from './harita.mjs';
+import { zemin, yuzde } from './harita.mjs';
 import { ofisKonum, yerlestir } from '../../ortak/veri/konum.mjs';
 import { yolla } from './parsel.mjs';
 
@@ -70,7 +70,7 @@ function iletisim(b) {
   const { t } = b;
   const gmap = o => `https://www.google.com/maps?q=${encodeURIComponent(o.harita)}&hl=${b.dil}&z=${o.slug === 'balikesir' ? 10 : 15}&output=embed`;
   const govde = `<section class="il" data-harita-sekme><h1>${t('İletişim', 'Contact')}</h1>
-  <div class="il-h"><svg viewBox="0 0 ${TR.w} ${TR.h}" aria-hidden="true"><path d="${TR.d}"/></svg><div role="tablist" aria-label="${t('Ofisler', 'Offices')}">${IL.ofisler.map((o, i) => { const [x, y] = yuzde(yerlestir(ofisKonum[o.slug])); return `<button type="button" role="tab" class="il-${o.slug}" style="left:${x}%;top:${y}%" id="o-${o.slug}" aria-controls="p-${o.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}><span>${t(o.ad)}</span></button>`; }).join('')}</div></div>
+  <div class="il-h">${zemin()}<div role="tablist" aria-label="${t('Ofisler', 'Offices')}">${IL.ofisler.map((o, i) => { const [x, y] = yuzde(yerlestir(ofisKonum[o.slug])); return `<button type="button" role="tab" class="il-${o.slug}" style="--x:${x}%;--y:${y}%" id="o-${o.slug}" aria-controls="p-${o.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}><i></i><span>${t(o.ad)}</span></button>`; }).join('')}</div></div>
   ${IL.ofisler.map((o, i) => `<div class="il-p" role="tabpanel" id="p-${o.slug}" aria-labelledby="o-${o.slug}"${i ? ' hidden' : ''}><address><strong>${t(o.ad)}</strong><span>${o.adres}</span>${o.tel.map(x => `<a class="il-t" href="tel:${x.replace(/ /g, '')}">${x}</a>`).join('')}<a class="bag" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.harita)}" target="_blank" rel="noopener">${t('Yol tarifi al', 'Get directions')}</a></address><div class="il-g"><iframe title="${kacis(t(o.ad))} ${t('haritası', 'map')}" ${i ? 'data-src' : 'src'}="${kacis(gmap(o))}" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>`).join('')}
 </section>
 <section class="il-f"><div><h2>${t('Doğru birime yazın', 'Reach the right department')}</h2><dl>${IL.birimler.map(([a, e]) => `<div><dt>${t(a)}</dt><dd><a href="mailto:${e}">${e}</a></dd></div>`).join('')}</dl></div>

@@ -44,7 +44,7 @@ python3 -m http.server 4173
 - **Devam eden projeler:** Marmara OSB, Gelin Damat, Burdur GES ve ACS Marmara tesisi "devam ediyor" varsayıldı.
 - **Burdur GES gücü:** Haberde 50 MWm, katalogda 116 MWe geçiyor. İki sayfada kaynaktaki hali duruyor.
 - **Düzeltilen site verileri:** Akyurt GES 42,18 ha yerine 4,22 ha; Tokat Hali 5.432,35 m² yerine 96.480 m²; Seddülbahir'in işvereni Kıyı Emniyeti.
-- **Haritadaki proje yerleri:** İlçe düzeyinde, elle girildi; parsel konumu değildir. Gelin Damat'ın yeri kaynaklarda yok, bu yüzden haritada görünmez.
+- **Haritadaki proje yerleri:** İlçe düzeyinde, elle girildi; parsel konumu değildir. Türkiye görünümünde her ile bir iğne, her proje bir boncuktur; Marmara görünümünde projeler kendi ilçesine iner. Gelin Damat'ın yeri kaynaklarda yok, bu yüzden haritada görünmez.
 - **Görseller:** Katalogdaki rüzgâr, güneş, baraj, vakıf ve kariyer fotoğraflarının bir bölümü stok görünüyor; lisansı sorulmalı. Yönetim kurulu portreleri gelmedi.
 - **Logo:** Vektör dosya gelmedi. `sehremini-grup.svg`, katalogdaki logonun üzerine ölçülerek yeniden çizildi; özgün vektör gelince değiştirilmeli.
 - **İngilizce metinler:** Çeviridir, şirket onayı gerekir.

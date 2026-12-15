@@ -20,18 +20,20 @@ export const ofisKonum = { ankara: [32.78, 39.91], istanbul: [29.12, 41.01], bal
 // Harita birimi (0…w, 0…h)
 export const yerlestir = ([b, e]) => [(b - harita.bati) * harita.k, (harita.kuzey - e) * harita.k * harita.c];
 
-// Üst üste binen işaretleri birbirinden iter; aradaki uzaklık en az `ara` olur
-export function ac(noktalar, ara, tur = 400) {
-  const n = noktalar.map(p => [...p]);
+// Toplu iğne yerleşimi: uç tam konumda kalır, başlar yukarıda birbirinden `ara` kadar ayrılır.
+// Uçtan başa [dx, dy] döner. Sık bölgelerde iğneler yelpaze gibi açılır, sapları kesişmez.
+export function igneler(uclar, { boy = 34, ara = 25, enAz = 18, tur = 900 } = {}) {
+  const n = uclar.map(([x, y], i) => [x + Math.cos(i * 2.4) * .5, y - boy]);
   for (let t = 0; t < tur; t++) {
-    let oynadi = false;
-    for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) {
-      let dx = n[j][0] - n[i][0], dy = n[j][1] - n[i][1], u = Math.hypot(dx, dy);
-      if (u >= ara) continue;
-      if (u < .01) { dx = Math.cos(i); dy = Math.sin(i); u = 1; }
-      const f = (ara - Math.min(u, ara)) / 2 * .5 / u; n[i][0] -= dx * f; n[i][1] -= dy * f; n[j][0] += dx * f; n[j][1] += dy * f; oynadi = true;
+    const f = 1 - t / tur;
+    n.forEach((b, i) => { const [x, y] = uclar[i]; b[0] += (x - b[0]) * .05 * f; b[1] += (y - boy - b[1]) * .05 * f; });
+    for (let g = 0; g < 3; g++) for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) {
+      let dx = n[j][0] - n[i][0], dy = n[j][1] - n[i][1], u = Math.hypot(dx, dy) || .01; if (u >= ara) continue;
+      const k = (ara - u) / 2 / u; n[i][0] -= dx * k; n[i][1] -= dy * k; n[j][0] += dx * k; n[j][1] += dy * k;
     }
-    if (!oynadi) break;
+    n.forEach((b, i) => { b[1] = Math.min(b[1], uclar[i][1] - enAz); });
   }
-  return n;
+  const u = (i, j) => Math.hypot(n[j][0] - uclar[i][0], n[j][1] - uclar[i][1]);
+  for (let d = true, t = 0; d && t < 60; t++) { d = false; for (let i = 0; i < n.length; i++) for (let j = i + 1; j < n.length; j++) if (u(i, j) + u(j, i) < u(i, i) + u(j, j) - .01 && n[j][1] < uclar[i][1] - 6 && n[i][1] < uclar[j][1] - 6) { [n[i], n[j]] = [n[j], n[i]]; d = true; } }
+  return n.map((b, i) => [b[0] - uclar[i][0], b[1] - uclar[i][1]]);
 }
