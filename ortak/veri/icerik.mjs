@@ -135,7 +135,7 @@ export const yonetim = [
 ];
 
 export const kilometreTaslari = [
-  { t: '07.07.2011', ad: ['Şehremini Proje kuruldu', 'Şehremini Proje is founded'], g: 'rtuk-istanbul-8', link: 'sehremini-proje',
+  { t: '07.07.2011', ad: ['Şehremini Proje kuruldu', 'Şehremini Proje is founded'], g: 'tokat-hal-3', link: 'sehremini-proje',
     m: ['Kamu kurumlarına ve özel sektöre proje, mühendislik ve müşavirlik hizmeti vermek üzere Şehremini Proje faaliyete başladı.', 'Şehremini Proje begins providing design, engineering and consultancy services to public institutions and the private sector.'] },
   { t: '12.01.2017', ad: ['Şehremini Yapı kuruldu', 'Şehremini Yapı is founded'], g: 'santiye-1', link: 'sehremini-yapi',
     m: ['Geliştirdiği projelerde yüklenici olarak da yer almak amacıyla grup yapım ve taahhüt sektörüne girdi.', 'The group enters construction and contracting so that it can build the projects it develops.'] },
