@@ -65,11 +65,13 @@ function taslar(b) {
   const { t, u, resim, dil } = b;
   const gun = s => { const [g, a, y] = s.split('.').map(Number); return y + (a - 1) / 12 + g / 365; };
   const x = v => ((v - 2011) / 15.5 * 100).toFixed(2);
+  // Bir ay arayla kurulan iki şirketin işareti üst üste binmesin
+  const yerler = []; kilometreTaslari.forEach((k, i) => yerler.push(Math.max(+x(gun(k.t)), i ? yerler[i - 1] + 1.15 : 0)));
   const govde = `<section class="taslar" data-taslar>
   <h1>${t('Kilometre taşları', 'Milestones')}</h1>
   <div class="tas-s">${kilometreTaslari.map((k, i) => `<article id="t-${k.t.slice(-4)}-${i}"${i ? '' : ' class="on"'}><div class="tas-g">${resim(k.g, { oncelik: !i })}</div><div class="tas-y"><time datetime="${k.t.split('.').reverse().join('-')}">${tarih(k.t, dil)}</time><h2>${t(k.ad)}</h2><p>${t(k.m)}</p>${k.link ? `<a class="bag" href="${u('sirketler/' + k.link)}">${t('Şirketi tanıyın', 'Meet the company')}</a>` : ''}</div></article>`).join('\n  ')}</div>
   <div class="cetvel"><div class="cetvel-y">${Array.from({ length: 16 }, (_, i) => `<span style="left:${x(2011 + i)}%">${2011 + i}</span>`).join('')}</div>
-    <div class="cetvel-i">${kilometreTaslari.map((k, i) => `<button type="button" style="left:${x(gun(k.t))}%" aria-label="${kacis(k.t + ' ' + t(k.ad))}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></div>
+    <div class="cetvel-i">${kilometreTaslari.map((k, i) => `<button type="button" style="left:${yerler[i].toFixed(2)}%" aria-label="${kacis(k.t + ' ' + t(k.ad))}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div></div>
   <div class="tas-k"><button type="button" class="ikon-d" data-geri aria-label="${t('Önceki', 'Previous')}">${ikon.sol}</button><button type="button" class="ikon-d" data-ileri aria-label="${t('Sonraki', 'Next')}">${ikon.sag}</button></div>
 </section>`;
   return sayfa(b, { baslik: t('Kilometre taşları', 'Milestones'), tanim: t('2011’den bugüne Şehremini Grup şirketlerinin kuruluş tarihleri.', 'Founding dates of the Şehremini Grup companies since 2011.'), govde, acik: true, sinif: 's-taslar' });

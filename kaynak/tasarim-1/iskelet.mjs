@@ -35,7 +35,7 @@ export function menu(b) {
       alt: yatirimlar.map(y => ({ ad: t(y.ad), h: u('yatirimlar/' + y.slug), g: y.g })) },
     { ad: t('Projeler', 'Projects'), h: u('projeler'), yol: 'projeler', ozet: t(`Hastaneden feribot iskelesine ${projeler.length} proje.`, `${projeler.length} projects, from hospitals to ferry terminals.`),
       alt: [{ ad: t('Tüm projeler', 'All projects'), h: u('projeler'), g: 'silifke-kalesi-1' }, { ad: t('Tamamlanan', 'Completed'), h: u('projeler?durum=tamam'), g: 'pazarcik-devlet-hastanesi-1' }, { ad: t('Devam eden', 'Ongoing'), h: u('projeler?durum=devam'), g: 'marmara-osb-1' },
-        ...Object.entries(kategoriler).filter(([k]) => k !== 'imar').map(([k, a]) => ({ ad: t(a), h: u('projeler?kat=' + k), g: projeler.find(p => p.kat === k).gorsel[0], ince: 1 }))] },
+        ...Object.entries(kategoriler).map(([k, a]) => ({ ad: t(a), h: u('projeler?kat=' + k), g: projeler.find(p => p.kat === k).gorsel[0], ince: 1 }))] },
     { ad: t('Sektörler', 'Sectors'), h: u('sektorler'), yol: 'sektorler', ozet: t('Çalıştığımız dört sektör ve bu sektörlerdeki işlerimiz.', 'The four sectors we work in, with our work in each.'),
       alt: sektorler.map(s => ({ ad: t(s.ad), not: t(s.ozet), h: u('sektorler/' + s.slug), g: s.g })) },
     { ad: t('Sürdürülebilirlik', 'Sustainability'), h: u('surdurulebilirlik'), yol: 'surdurulebilirlik', ozet: t('Vakıf, sanat, yeşil yatırım ve çalışma ilkelerimiz.', 'Foundation, arts, green investment and how we work.'),
@@ -56,7 +56,7 @@ function ust(b, M, acik) {
       ${M.map(m => `<li${m.alt ? ' class="acilir"' : ''}><a href="${m.h}"${bol === m.yol ? ' aria-current="true"' : ''}>${m.ad}</a>${m.alt ? `
         <div class="panel"><div class="panel-ic">
           <div class="panel-bas"><p class="panel-ad">${m.ad}</p><p>${m.ozet}</p></div>
-          <ul class="panel-liste">${m.alt.map(a => `<li${a.ince ? ' class="ince"' : ''}><a href="${a.h}" data-g="${b.src(a.g, 1)}">${a.ad}${a.not ? `<small>${a.not}</small>` : ''}</a></li>`).join('')}</ul>
+          <ul class="panel-liste" style="--r:${Math.ceil(m.alt.length / 2)}">${m.alt.map(a => `<li${a.ince ? ' class="ince"' : ''}><a href="${a.h}" data-g="${b.src(a.g, 1)}">${a.ad}${a.not ? `<small>${a.not}</small>` : ''}</a></li>`).join('')}</ul>
           <div class="panel-gorsel"><img data-src="${b.src(m.alt[0].g, 1)}" alt="" width="640" height="420"></div>
         </div></div>` : ''}</li>`).join('\n      ')}
     </ul></nav>
@@ -102,6 +102,8 @@ export function sayfa(b, { baslik, tanim, govde, sinif = '', acik = false, kapak
   const { t, kok, site, dil } = b;
   const M = menu(b);
   const tam = baslik ? `${baslik} | Şehremini Grup` : t('Şehremini Grup: planlama, mimarlık, inşaat ve enerji', 'Şehremini Grup: planning, architecture, construction and energy');
+  // Sayı ile birimi aynı satırda kalsın
+  govde = govde.replace(/(\d\+?) (m²|MWe|MWm|MW|hektar|ha|km|milyon|million|bin|TL)(?![\wçğıöşü])/g, '$1\u00a0$2').replace(/(milyon|million|bin)\u0020(m²|metrekare)/g, '$1\u00a0$2');
   return `<!DOCTYPE html>
 <html lang="${dil}" data-site="${site}" data-kok="${kok}">
 <head>

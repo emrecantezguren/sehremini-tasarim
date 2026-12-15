@@ -33,7 +33,7 @@ function proje(b, s) {
 <section class="iki">${metin(b, s)}${kunye(b, s, [[t('Tamamlanan proje', 'Completed projects'), projeler.filter(p => p.sirket.includes('proje') && p.durum === 'tamam').length]])}</section>
 <section class="hiz" data-alanlar><div class="hiz-l"><h2>${t('Hizmetler', 'Services')}</h2><ul>${s.hizmetler.map((h, i) => `<li><details name="hiz"${i ? '' : ' open'}><summary data-i="${i}">${t(h.ad)}</summary><ul>${h.alt.map(a => `<li>${t(a)}</li>`).join('')}</ul></details></li>`).join('')}</ul></div>
   <div class="alanlar-g" aria-hidden="true">${s.hizmetler.map((h, i) => `<div class="${i ? '' : 'on'}${gorseller[h.g].t === 'p' ? ' plan' : ''}">${resim(h.g, { sizes: '(min-width:900px) 50vw, 100vw' })}</div>`).join('')}</div></section>
-<section class="dag"><h2>${t('131.500 m² kamu yapısı tasarladık', 'We have designed 131,500 m² of public buildings')}</h2><ul>${dagilim.map(([m, a, g]) => `<li style="flex-grow:${m}">${resim(g, { sizes: '50vw' })}<span><strong>${m.toLocaleString(b.dil === 'tr' ? 'tr-TR' : 'en-GB')} m²</strong>${t(a)}</span></li>`).join('')}</ul></section>
+<section class="dag"><h2>${t('131.500 m² kamu yapısı tasarladık', 'We have designed 131,500 m² of public buildings')}</h2><ul>${[[0], [1], [2, 3]].map(g => { const oge = ([m, a, r]) => `<div style="flex:${m}">${resim(r, { sizes: '50vw' })}<span><strong>${m.toLocaleString(b.dil === 'tr' ? 'tr-TR' : 'en-GB')} m²</strong>${t(a)}</span></div>`; return `<li style="flex:${g.reduce((n, j) => n + dagilim[j][0], 0)}">${g.map(j => oge(dagilim[j])).join('')}</li>`; }).join('')}</ul></section>
 <section class="ps"><div class="secme-b"><h2>${t('Projelerden', 'From our projects')}</h2><a class="bag" href="${u('projeler')}">${t('Tüm projeler', 'All projects')}</a></div><div class="izgara">${sec.map(p => projeKart(b, p)).join('')}</div></section>`;
 }
 
@@ -71,7 +71,7 @@ function acs(b, s) {
 ${izS(b, s)}
 <section class="acs-m"><p class="buyuk">${t(s.metin[0])}</p><p>${t(s.metin[1])}</p></section>
 <ul class="acs-v">${v.map(([n, a]) => `<li><strong>${t(n)}</strong>${t(a)}</li>`).join('')}</ul>
-<section class="acs-g">${['acs-marmara-tesisi-1', 'acs-marmara-tesisi-3'].map(g => `<figure>${resim(g, { sizes: '50vw' })}</figure>`).join('')}</section></div>
+<section class="acs-g">${['acs-marmara-tesisi-3'].map(g => `<figure>${resim(g, { sizes: '100vw' })}</figure>`).join('')}</section></div>
 <section class="iki"><div class="metin"><h2>${t('Planını bizim çizdiğimiz bölgede', 'In a zone we planned ourselves')}</h2><p>${t('Marmara OSB’nin ön fizibilitesini, zemin etüdünü ve imar planlarını grup şirketimiz Şehremini Proje hazırladı. ACS Marmara yatırımını aynı bölgede yapıyor.', 'The pre-feasibility study, geotechnical survey and zoning plans of Marmara OSB were prepared by our group company Şehremini Proje. ACS Marmara is investing in the same zone.')}</p></div>${kunye(b, s)}</section>
 <section class="ps">${projeKart(b, P('marmara-osb'), { sinif: 'genis', sizes: '100vw' })}</section>`;
 }
@@ -91,7 +91,7 @@ function enr(b, s) {
   const belge = surdurulebilirlik.find(x => x.slug === 'sertifikalar').belge;
   return `<section class="enr-k"><div>${izS(b, s)}<div class="enr-l">${logo(b, s)}</div><h1>${t('İlaçtan sağlık turizmine', 'From medicine to health tourism')}</h1><p>${t(s.ozet)}</p></div><figure>${resim('enr-1', { sizes: '(min-width:900px) 50vw, 100vw', oncelik: true, alt: t('ENR Ecza Ticarethanesi, Çankaya', 'ENR pharmaceutical warehouse in Çankaya, Ankara') })}</figure></section>
 <section class="enr-i"><div><h2>${t('İlaç ve medikal', 'Medicine and medical products')}</h2><p>${t('Ecza deposu ruhsatıyla ilaç ve tıbbi ürün tedarik ediyor, ihracatı ülke mevzuatına uygun yürütüyoruz.', 'Licensed as a pharmaceutical warehouse, we supply medicine and medical products and export them in line with each country’s regulations.')}</p><ul>${s.hizmetler.map(h => `<li>${t(h.ad)}</li>`).join('')}</ul></div>
-<div><h2>${t('Sağlık turizmi', 'Health tourism')}</h2><p>${t('ENR Ankara Travel Agency, A Grubu Seyahat Acentası belgesiyle ve TÜRSAB üyeliğiyle Türkiye’de tedavi olmak isteyenlere hizmet veriyor.', 'ENR Ankara Travel Agency, a licensed Group A agency and TÜRSAB member, serves people who want to be treated in Turkey.')}</p></div></section>
+<div><h2>${t('Sağlık turizmi', 'Health tourism')}</h2><p>${t('ENR Ankara Travel Agency, A Grubu Seyahat Acentası belgesiyle ve TÜRSAB üyeliğiyle Türkiye’de tedavi olmak isteyenlere hizmet veriyor.', 'ENR Ankara Travel Agency, a licensed Group A agency and TÜRSAB member, serves people who want to be treated in Turkey.')}</p><ul>${[['A Grubu Seyahat Acentası belgesi', 'Group A travel agency licence'], ['TÜRSAB üyeliği', 'TÜRSAB membership']].map(x => `<li>${t(x)}</li>`).join('')}</ul></div></section>
 <section class="iki">${metin(b, s)}${kunye(b, s)}</section>
 <section class="blg" data-galeri><h2>${t('Belgeler', 'Licences')}</h2>${belge.map(x => `<figure><button type="button" data-buyut="${b.src(x.g)}" aria-label="${t('Büyüt', 'Enlarge')}: ${kacis(t(x.ad))}">${resim(x.g, { sizes: '300px' })}</button><figcaption><strong>${t(x.ad)}</strong>${t(x.veren)}</figcaption></figure>`).join('')}</section>`;
 }

@@ -884,17 +884,14 @@
   "il": "Burdur",
   "ilce": "",
   "yil": "2023",
-  "alan": [
-   "50 MWm",
-   "50 MWm"
-  ],
+  "alan": null,
   "isveren": [
    "Ford Otosan",
    "Ford Otosan"
   ],
   "durum": "devam",
   "insa": false,
-  "guc": "",
+  "guc": "50 MWm",
   "gorsel": [
    "burdur-ges-1",
    "burdur-ges-2"
@@ -938,9 +935,9 @@
   "insa": false,
   "guc": "",
   "gorsel": [
-   "acs-marmara-tesisi-1",
    "acs-marmara-tesisi-2",
-   "acs-marmara-tesisi-3"
+   "acs-marmara-tesisi-3",
+   "acs-marmara-tesisi-1"
   ],
   "kunye": [],
   "metin": [

@@ -3,7 +3,7 @@
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const kok = document.documentElement, tr = kok.lang === 'tr', L = (a, b) => (tr ? a : b);
   const sakin = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const duz = s => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const duz = s => s.replace(/\u00a0/g, ' ').toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '');
 
   // Üst bölüm: koyu kapağın üstünde saydam, kaydırınca dolu
   const ust = $('[data-ust]');
@@ -86,6 +86,8 @@
   const ts = $('[data-taslar]');
   if (ts) {
     const a = $$('article', ts), d = $$('.cetvel-i button', ts); let i = 0;
+    // İşaretler dar: cetvelin neresine dokunulursa en yakın işaret seçilir
+    $('.cetvel-i', ts).addEventListener('click', e => { if (e.target.closest('button')) return; const uzak = b => { const r = b.getBoundingClientRect(); return Math.abs(r.left + r.width / 2 - e.clientX); }; d.reduce((m, b) => uzak(b) < uzak(m) ? b : m).click(); });
     const git = n => { i = (n + a.length) % a.length; a.forEach((x, j) => x.classList.toggle('on', j === i)); d.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); };
     d.forEach((x, j) => x.addEventListener('click', () => git(j)));
     $('[data-geri]', ts).addEventListener('click', () => git(i - 1)); $('[data-ileri]', ts).addEventListener('click', () => git(i + 1));
@@ -94,7 +96,40 @@
   }
 
   // Yatay şeritler
-  $$('[data-serit]').forEach(s => { const u = $(':scope > ul', s), k = y => u.scrollBy({ left: y * (u.children[0].offsetWidth + 16), behavior: sakin ? 'auto' : 'smooth' }); $('[data-geri]', s).addEventListener('click', () => k(-1)); $('[data-ileri]', s).addEventListener('click', () => k(1)); });
+  $$('[data-serit]').forEach(s => { const u = $(':scope > ul', s), g = $('[data-geri]', s), l = $('[data-ileri]', s), bak = () => { g.disabled = u.scrollLeft < 8; l.disabled = u.scrollLeft > u.scrollWidth - u.clientWidth - 8; }, k = y => u.scrollBy({ left: y * (u.children[0].offsetWidth + 16), behavior: sakin ? 'auto' : 'smooth' }); g.addEventListener('click', () => k(-1)); l.addEventListener('click', () => k(1)); u.addEventListener('scroll', bak, { passive: true }); addEventListener('resize', bak); addEventListener('load', bak); bak(); });
+
+  // Seçim kutuları
+  $$('select').forEach((s, n) => {
+    const kap = document.createElement('span'), d = document.createElement('button'), l = document.createElement('ul'), o = [...s.options]; let uz = -1, yazi = '', yz;
+    kap.className = 'sec'; s.before(kap); kap.append(d, l, s); s.tabIndex = -1; s.setAttribute('aria-hidden', 'true');
+    const ad = kap.parentElement.querySelector('span:not(.sec)'); ad.id ||= 'sec-a-' + n;
+    Object.assign(d, { type: 'button', className: 'sec-d', id: 'sec-d-' + n, innerHTML: '<span></span>' }); Object.assign(l, { className: 'sec-l', id: 'sec-l-' + n, hidden: true });
+    for (const [k, v] of Object.entries({ role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': l.id, 'aria-labelledby': ad.id + ' ' + d.id })) d.setAttribute(k, v);
+    l.setAttribute('role', 'listbox'); l.setAttribute('aria-labelledby', ad.id);
+    const li = o.map((x, i) => { const e = document.createElement('li'); e.id = `sec-${n}-${i}`; e.setAttribute('role', 'option'); e.append(Object.assign(document.createElement('span'), { textContent: x.text })); if (x.dataset.say) e.append(Object.assign(document.createElement('small'), { textContent: x.dataset.say })); l.append(e); return e; });
+    const esle = () => { d.firstChild.textContent = s.selectedOptions[0].text; li.forEach((e, i) => e.setAttribute('aria-selected', i === s.selectedIndex)); };
+    const isaret = i => { uz = Math.max(0, Math.min(li.length - 1, i)); li.forEach((e, j) => e.classList.toggle('uzeri', j === uz)); d.setAttribute('aria-activedescendant', li[uz].id); const r = li[uz]; if (r.offsetTop < l.scrollTop) l.scrollTop = r.offsetTop; else if (r.offsetTop + r.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = r.offsetTop + r.offsetHeight - l.clientHeight; };
+    const kapa = () => { l.hidden = true; d.setAttribute('aria-expanded', 'false'); d.removeAttribute('aria-activedescendant'); };
+    const ac = () => { l.hidden = false; l.classList.remove('yukari'); const r = d.getBoundingClientRect(); l.classList.toggle('yukari', innerHeight - r.bottom < l.offsetHeight + 12 && r.top - ust.offsetHeight > l.offsetHeight + 12); d.setAttribute('aria-expanded', 'true'); isaret(s.selectedIndex); };
+    const sec = i => { const eski = s.selectedIndex; s.selectedIndex = i; esle(); kapa(); if (eski !== i) ['input', 'change'].forEach(t => s.dispatchEvent(new Event(t, { bubbles: true }))); };
+    d.addEventListener('click', () => l.hidden ? ac() : kapa());
+    l.addEventListener('mousedown', e => e.preventDefault());
+    l.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const x = e.target.closest('li'); if (x) { sec(li.indexOf(x)); d.focus(); } });
+    l.addEventListener('pointermove', e => { const x = e.target.closest('li'); if (x && li.indexOf(x) !== uz) isaret(li.indexOf(x)); });
+    d.addEventListener('blur', kapa);
+    // Açık listeyi kapatmak için dışarı dokunan, altta kalan bağlantıya gitmesin
+    addEventListener('pointerdown', e => { if (l.hidden || kap.contains(e.target)) return; kapa(); const yut = c => { c.preventDefault(); c.stopPropagation(); }; addEventListener('click', yut, { capture: true, once: true }); setTimeout(() => removeEventListener('click', yut, true), 600); }, true);
+    d.addEventListener('keydown', e => {
+      const acik = !l.hidden, y = { ArrowDown: 1, ArrowUp: -1, PageDown: 6, PageUp: -6 }[e.key];
+      if (y) { e.preventDefault(); acik ? isaret(uz + y) : ac(); }
+      else if (acik && e.key === 'Home') { e.preventDefault(); isaret(0); } else if (acik && e.key === 'End') { e.preventDefault(); isaret(li.length - 1); }
+      else if (acik && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sec(uz); }
+      else if (acik && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); kapa(); }
+      else if (acik && e.key === 'Tab') sec(uz);
+      else if (e.key.length === 1 && e.key !== ' ' && !e.metaKey && !e.ctrlKey) { clearTimeout(yz); yz = setTimeout(() => { yazi = ''; }, 700); yazi += duz(e.key); const i = o.findIndex(x => duz(x.text).startsWith(yazi)); if (i >= 0) { if (!acik) ac(); isaret(i); } }
+    });
+    s.addEventListener('esle', esle); s.form?.addEventListener('reset', () => setTimeout(esle)); esle();
+  });
 
   // Proje dizini: süzgeç adres çubuğuyla eşleşir
   const pd = $('[data-projeler]');
@@ -108,7 +143,7 @@
       if (yaz) { const p = new URLSearchParams(Object.entries(v).filter(([, d]) => d)); if (pl.classList.contains('liste')) p.set('gorunum', 'liste'); history.replaceState(null, '', p.size ? '?' + p : location.pathname); }
     };
     const gor = g => { pl.classList.toggle('liste', g === 'liste'); $$('[data-gorunum]', pd).forEach(b => b.setAttribute('aria-pressed', b.dataset.gorunum === g)); };
-    const oku = () => { const p = new URLSearchParams(location.search); $$('[name=durum]', f).forEach(r => { r.checked = r.value === (p.get('durum') || ''); }); f.kat.value = p.get('kat') || ''; f.ara.value = p.get('ara') || ''; gor(p.get('gorunum') === 'liste' ? 'liste' : 'izgara'); suz(false); };
+    const oku = () => { const p = new URLSearchParams(location.search); $$('[name=durum]', f).forEach(r => { r.checked = r.value === (p.get('durum') || ''); }); f.kat.value = p.get('kat') || ''; f.kat.dispatchEvent(new Event('esle')); f.ara.value = p.get('ara') || ''; gor(p.get('gorunum') === 'liste' ? 'liste' : 'izgara'); suz(false); };
     f.addEventListener('input', () => suz(true));
     $$('[data-gorunum]', pd).forEach(b => b.addEventListener('click', () => { gor(b.dataset.gorunum); suz(true); }));
     $('[data-temizle]', pd).addEventListener('click', () => { f.reset(); suz(true); });
