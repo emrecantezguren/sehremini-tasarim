@@ -74,3 +74,15 @@ export const yolla = (W, H) => ({
   y: (sol, sag, a, b) => ({ yol: [0, sol, W, sag], a, b }),
   x: (ust, alt, a, b, y0 = 0, y1 = H) => ({ yol: [ust, y0, alt, y1], a, b }),
 });
+
+// Fotoğraf adası: satırdaki kare sayısına göre (ör. [1,3,2]) eğimli yollarla bölünmüş ağaç. Yapraklar sırayla g0, g1…
+export function izgara(W, satir, boy, egim = .032) {
+  const H = satir.reduce((n, s) => n + boy[s], 0), { y, x } = yolla(W, H); let i = 0, ust = 0, yon = 1;
+  const satirKur = (n, y0, y1, r) => {
+    const ad = Array.from({ length: n }, () => 'g' + i++), e = W * egim, pay = r % 2 ? [.55, .45] : [.44, .56], sinir = n === 2 ? [pay[0] * W] : n === 3 ? [W * (r % 2 ? .3 : .37), W * (r % 2 ? .68 : .66)] : [];
+    const bol = j => j === n - 1 ? ad[j] : x(sinir[j] + (j + r) % 2 * e - e / 2, sinir[j] - (j + r) % 2 * e + e / 2, ad[j], bol(j + 1), y0, y1);
+    return bol(0);
+  };
+  const kur = r => { const y0 = ust, y1 = ust + boy[satir[r]], e = W * egim * .5 * yon; yon = -yon; const bu = satirKur(satir[r], y0, y1, r); ust = y1; return r === satir.length - 1 ? bu : y(y1 + e, y1 - e, bu, kur(r + 1)); };
+  return [W, H, kur(0)];
+}

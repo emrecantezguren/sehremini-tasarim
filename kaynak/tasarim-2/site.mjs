@@ -3,6 +3,7 @@ import path from 'node:path';
 import { KOK, baglam, yaz } from '../ortak.mjs';
 import { ana } from './ana.mjs';
 import { aramaDizini } from './arama.mjs';
+import { H } from './harita.mjs';
 
 const SITE = 'tasarim-2';
 const BURASI = path.join(KOK, 'kaynak', SITE);
@@ -23,5 +24,6 @@ export async function uret() {
   const oku = p => fs.readFileSync(path.join(BURASI, p), 'utf8');
   yaz(SITE, 'varlik/stil.css', oku('stil.css'));
   yaz(SITE, 'varlik/betik.js', oku('../ortak-betik.js') + oku('betik.js'));
+  yaz(SITE, 'varlik/turkiye.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.w} ${H.h}"><path fill="#cddcde" d="${H.d}"/></svg>`);
   return n;
 }

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KOK, kacis, sirketler, istirakler, yatirimlar, sektorler, surdurulebilirlik, kategoriler, iletisim, projeler, gorseller } from '../ortak.mjs';
-import { ada, yaziYeri } from './parsel.mjs';
+import { ada, yaziYeri, izgara } from './parsel.mjs';
 
 const svg = ad => fs.readFileSync(path.join(KOK, 'ortak/logo', ad), 'utf8');
 export const LOGO = svg('sehremini-grup.svg').replace('<svg', '<svg aria-hidden="true"');
@@ -129,8 +129,8 @@ export function plan(b, { genis, dar, parsel, sinif = '', zemin = '', etiket = '
     const y = yaziYeri(g, W, H, p.yw ?? 300, p.yh ?? 92, { ust: p.ust, bosluk: p.bosluk ?? 30 }), m = yaziYeri(d, w, h, p.mw ?? 150, p.mh ?? 64, { ust: p.must ?? p.ust, bosluk: p.mbosluk ?? 16 });
     const st = `--k:${g.kapali};--a:${g.acik};--d:${g.dar};--mk:${d.kapali};--ma:${d.acik};--md:${d.dar};--yl:${y.sol}%;--yy:${p.ust ? y.ust : y.alt}%;--yw:${y.en}%;--myl:${m.sol}%;--myy:${(p.must ?? p.ust) ? m.ust : m.alt}%;--myw:${m.en}%;--s:${i}`;
     const kutu = o => o.kutu.replace(/left|top|width|height/g, x => '--' + x[0]), km = o => o.kutu.replace(/left|top|width|height/g, x => '--m' + x[0]);
-    const E = p.h ? 'a' : 'div', ic = p.ic ?? (p.ad ? `<${baslikSeviye}>${p.ad}</${baslikSeviye}>${p.not ? `<span>${p.not}</span>` : ''}` : '');
-    return `<${E}${p.h ? ` href="${p.h}"` : ''} class="p ${p.sinif ?? ''}${p.g ? ' p-f' : ''}${p.ust ? ' p-u' : ''}${(p.must ?? p.ust) ? ' p-mu' : ''}" style="${st}"${p.ek ?? ''}><span class="p-i">${p.g ? `<span class="p-g" style="${kutu(g)};${km(d)}">${b.resim(p.g, { sizes: p.sizes ?? '(min-width:1100px) 45vw, 100vw', oncelik: p.oncelik, odak: p.odak, alt: p.alt ?? '' })}</span>` : ''}${zemin ? `<span class="p-z">${b.resim(zemin, { oncelik: true })}</span>` : ''}</span>${ic ? `<span class="p-y">${ic}</span>` : ''}</${E}>`;
+    const E = p.h ? 'a' : p.buyut ? 'button' : 'div', ic = p.ic ?? (p.ad ? `<${baslikSeviye}>${p.ad}</${baslikSeviye}>${p.not ? `<span>${p.not}</span>` : ''}` : '');
+    return `<${E}${p.h ? ` href="${p.h}"` : p.buyut ? ` type="button" data-buyut="${b.src(p.g)}" aria-label="${kacis(p.buyut)}"` : ''} class="p ${p.sinif ?? ''}${p.g ? ' p-f' : ''}${p.ust ? ' p-u' : ''}${(p.must ?? p.ust) ? ' p-mu' : ''}" style="${st}"${p.ek ?? ''}><span class="p-i">${p.g ? `<span class="p-g" style="${kutu(g)};${km(d)}">${b.resim(p.g, { sizes: p.sizes ?? '(min-width:1100px) 45vw, 100vw', oncelik: p.oncelik, odak: p.odak, alt: p.alt ?? '' })}</span>` : ''}${zemin ? `<span class="p-z">${b.resim(zemin, { oncelik: true })}</span>` : ''}</span>${ic ? `<span class="p-y">${ic}</span>` : ''}</${E}>`;
   }).join('')}</div>`.replace('--say', say);
 }
 
@@ -153,3 +153,11 @@ export const S = s => sirketler.find(x => x.slug === s || x.kisa === s);
 export const logo = (b, s) => `<img src="${b.kok}ortak/logo/${s.logo}" alt="${kacis(Array.isArray(s.ad) ? b.t(s.ad) : s.ad)}" loading="lazy">`;
 export const metin = (b, m, s = '') => `<div class="metin ${s}">${m.map(x => `<p>${b.t(x)}</p>`).join('')}</div>`;
 export const foto = p => p.gorsel.filter(g => gorseller[g].t === 'f');
+
+// Fotoğraf adası. genis/dar: satırdaki kare sayıları; oge(g, i) → parsel seçenekleri
+const bolum = { 1: [1], 2: [2], 3: [1, 2], 4: [1, 3], 5: [2, 3], 6: [1, 2, 3], 7: [2, 3, 2], 8: [1, 2, 3, 2], 9: [2, 3, 1, 3], 10: [1, 2, 3, 1, 3], 11: [1, 2, 3, 2, 3], 12: [1, 3, 2, 3, 1, 2] };
+const bolumDar = { 1: [1], 2: [1, 1], 3: [1, 2], 4: [1, 2, 1], 5: [1, 2, 2], 6: [1, 2, 1, 2], 7: [1, 2, 2, 2], 8: [1, 2, 1, 2, 2], 9: [1, 2, 2, 2, 2], 10: [1, 2, 1, 2, 2, 2], 11: [1, 2, 2, 2, 2, 2], 12: [1, 2, 1, 2, 2, 2, 2] };
+export function adaCiz(b, liste, oge, { boy = { 1: 720, 2: 540, 3: 430 }, boyDar = { 1: 250, 2: 210 }, sinif = '', etiket = '' } = {}) {
+  const n = liste.length;
+  return plan(b, { sinif: 'plan-f ' + sinif, etiket, baslikSeviye: 'h3', genis: izgara(1400, bolum[n], boy), dar: izgara(390, bolumDar[n], boyDar, .05), parsel: Object.fromEntries(liste.map((x, i) => ['g' + i, oge(x, i, bolum[n])])) });
+}
