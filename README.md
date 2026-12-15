@@ -12,7 +12,7 @@
 
 - `ortak/veri/` iki dilli (TR/EN) içerik: şirketler, projeler, haberler, kurumsal metinler
 - `ortak/gorsel/` optimize edilmiş görseller (`ad-1.webp` büyük, `ad-1-k.webp` küçük)
-- `ortak/veri/konum.mjs`, `turkiye.json`, `kure.json` harita verisi (sınırlar: Natural Earth, kamu malı)
+- `ortak/veri/konum.mjs`, `turkiye.json`, `kure.json`, `kure-ufuk.json` harita verisi (sınırlar: Natural Earth, kamu malı)
 - `ortak/logo/` grup ve şirket logoları
 - `kaynak/ortak-betik.js` 2. tasarımdan itibaren ortak davranışlar: seçim kutusu, karşılaştırma, görsel büyütme, form, arama
 - `kaynak/tasarim-N/` her tasarımın şablonları, stil ve betikleri
