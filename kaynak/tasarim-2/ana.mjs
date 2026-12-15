@@ -28,7 +28,7 @@ export function ana(b) {
 <section class="acilis" aria-label="Şehremini Grup">
 ${plan(b, { genis, dar, sinif: 'plan-a', zemin: 'samsun-canik-donusum-2', etiket: t('Grup şirketleri', 'Group companies'), parsel: {
     baslik: { ic: `<h1>${t('Arsadan şehre, altı şirketle', 'From land to city, with six companies')}</h1>`, sinif: 'p-koyu', ust: true, yw: 420, yh: 320, bosluk: 44, mw: 320, mh: 200, mbosluk: 22 },
-    ...sirket('proje', { yw: 420, mw: 250, oncelik: true }), ...sirket('enerji', { yw: 190, yh: 110, mw: 140, mh: 72 }), ...sirket('yapi', { yw: 380, mw: 150, mh: 72 }),
+    ...sirket('proje', { yw: 420, mw: 340, oncelik: true }), ...sirket('enerji', { yw: 190, yh: 110, mw: 140, mh: 72 }), ...sirket('yapi', { yw: 380, mw: 150, mh: 72 }),
     ...sirket('acs', { yw: 230, yh: 92, mw: 130, mh: 66 }), ...sirket('global', { yw: 230, yh: 92, mw: 140, mh: 66 }), ...sirket('enr', { yw: 200, yh: 110, mw: 150, mh: 92 }),
     harita: { h: u('projeler'), sinif: 'p-kirmizi', ad: t(`${projeler.length} proje`, `${projeler.length} projects`), not: t(`${ilSayisi} ilde, haritada görün`, `in ${ilSayisi} provinces, on the map`), yw: 300, yh: 80, mw: 130, mh: 88 } } })}
 </section>

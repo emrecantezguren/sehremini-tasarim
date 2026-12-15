@@ -68,3 +68,9 @@ export function yaziYeri({ nokta }, W, H, w, h, { ust = false, bosluk = 26 } = {
   }
   return { sol: +(iyi.x0 / W * 100).toFixed(2), alt: +((1 - iyi.alt / H) * 100).toFixed(2), ust: +((iyi.alt - h) / H * 100).toFixed(2), en: +(iyi.g / W * 100).toFixed(2) };
 }
+
+// Ağaç kurmak için kısa yol: y = yatay yol (üst, alt), x = dikey yol (sol, sağ)
+export const yolla = (W, H) => ({
+  y: (sol, sag, a, b) => ({ yol: [0, sol, W, sag], a, b }),
+  x: (ust, alt, a, b, y0 = 0, y1 = H) => ({ yol: [ust, y0, alt, y1], a, b }),
+});

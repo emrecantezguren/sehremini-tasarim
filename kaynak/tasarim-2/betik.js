@@ -39,6 +39,22 @@
     else new IntersectionObserver((e, o) => e.forEach(x => { if (x.isIntersecting) { kt.classList.add('ayrik'); o.disconnect(); } }), { threshold: .3 }).observe($('.kat-g', kt));
   }
 
+  // Bina kesiti: tıklanan kat açılır
+  const ks = $('[data-kesit]');
+  if (ks) $$('.ks-k', ks).forEach((k, i, h) => $('button', k).addEventListener('click', () => h.forEach(x => { const a = x === k; x.classList.toggle('on', a); $('button', x).setAttribute('aria-expanded', a); })));
+
+  // Kilometre taşları: yol, ekranın ortasına kadar kırmızıyla çizilir
+  const yo = $('[data-yol]');
+  if (yo) {
+    const li = $$('li', yo); let bek = false;
+    const ciz = () => { bek = false; const o = innerHeight * .62; li.forEach(x => { const r = x.getBoundingClientRect(); x.style.setProperty('--d', sakin ? 1 : Math.max(0, Math.min(1, (o - r.top) / r.height)).toFixed(3)); }); };
+    addEventListener('scroll', () => { if (!bek) { bek = true; requestAnimationFrame(ciz); } }, { passive: true }); addEventListener('resize', ciz); ciz();
+  }
+
+  // Santraller: liste ile haritadaki daire birbirini işaretler
+  const es = $('[data-santral]');
+  if (es) { const da = $$('.es-h i', es), li = $$('li', es); [da, li].forEach(g => g.forEach((x, i) => { const s = a => { da[i].classList.toggle('on', a); li[i].classList.toggle('on', a); }; x.addEventListener('mouseenter', () => s(true)); x.addEventListener('mouseleave', () => s(false)); x.addEventListener('focus', () => s(true)); x.addEventListener('blur', () => s(false)); })); }
+
   // Harita
   $$('[data-harita]').forEach(h => {
     const ig = $$('.ig', h), k = $('.hr-k .hk', h), im = $('img', k), [kat, yer] = $$('.hk-y > span', k), ad = $('h2, h3', k), lj = $$('.hr-l button', h), sh = $('.hr-s', h);
