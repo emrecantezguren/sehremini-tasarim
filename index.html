@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şehremini Grup · Tasarım Sunumu | Nex Yazılım</title>
+<meta name="description" content="Nex Yazılım’ın Şehremini Grup için hazırladığı üç web sitesi tasarımı.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="gorsel/nex-simge-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="gorsel/nex-apple-touch.png">
+<style>
+@font-face { font-family: "Mona Sans"; src: url(ortak/font/mona-sans-latin-ext-wdth-normal.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0100-02BA,U+1E00-1E9F,U+20A0-20C0; }
+@font-face { font-family: "Mona Sans"; src: url(ortak/font/mona-sans-latin-wdth-normal.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+2000-206F,U+2190-2193; }
+:root { --komur: #1d1b1f; --celik: #5d6167; --amber: #f3b82e; --cizgi: #d9dbde; --kenar: clamp(20px, 4.2vw, 72px); }
+* { box-sizing: border-box; } body { margin: 0; background: #f1f2f3; color: var(--komur); font: 400 1.0625rem/1.6 "Mona Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul, figure { margin: 0; padding: 0; } ul { list-style: none; } img { display: block; max-width: 100%; height: auto; } a { color: inherit; text-decoration: none; } :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px var(--kenar); } header img { height: 40px; width: auto; } header p { color: var(--celik); }
+h1 { font-size: clamp(2.2rem, 5vw, 5rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.03em; line-height: 1.04; padding: clamp(28px, 5vw, 72px) var(--kenar) clamp(28px, 4vw, 56px); max-width: 17ch; box-sizing: content-box; text-wrap: balance; }
+.kart { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); margin: 0 var(--kenar); background: #fff; }
+.on { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--komur); } .on > img, .on iframe { position: absolute; top: 0; left: 0; } .on > img { width: 100%; height: 100%; object-fit: cover; object-position: top; } .on iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .6s; } .on iframe.hazir { opacity: 1; }
+.tel { position: absolute; right: 4%; bottom: 7%; width: 17%; border: 5px solid #000; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 50px -10px rgb(0 0 0 / .65); transition: transform .5s cubic-bezier(.2, .7, .1, 1); } .kart:hover .tel { transform: translateY(-10px); }
+.on a { position: absolute; inset: 0; z-index: 2; }
+.yazi { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px); } .yazi h2 { font-size: clamp(1.9rem, 3vw, 3rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.025em; line-height: 1.08; } .yazi h2 small { display: block; font-size: 1rem; letter-spacing: 0; font-weight: 500; font-stretch: 100%; color: var(--celik); margin-bottom: 8px; } .yazi > p { margin-top: 16px; } .yazi ul { margin: 20px 0 32px; } .yazi li { border-top: 1px solid var(--cizgi); padding: 10px 0; }
+.dugme { margin-top: auto; align-self: flex-start; background: var(--amber); font-weight: 600; padding: 17px 30px; line-height: 1.2; transition: background .25s, color .25s; } .dugme:hover { background: var(--komur); color: #fff; } .ing { margin-top: 18px; align-self: flex-start; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.sirada { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px var(--kenar) clamp(56px, 8vw, 120px); } .sirada li { border: 1px solid #c9ccd1; padding: clamp(24px, 3vw, 48px); } .sirada strong { display: block; font-size: clamp(1.4rem, 2vw, 2rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.02em; line-height: 1.2; } .sirada span { color: var(--celik); }
+footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; color: var(--celik); font-size: .95rem; }
+@media (max-width: 899px) { .kart, .sirada { grid-template-columns: 1fr; } header p { display: none; } .dugme { margin-top: 0; } .tel { border-width: 3px; border-radius: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><img src="gorsel/nex-logo.svg" alt="NEX Yazılım" width="220" height="68"><p>Tasarım sunumu</p></header>
+<main>
+<h1>Şehremini Grup için üç web sitesi tasarımı</h1>
+<article class="kart">
+  <div class="on" data-canli="tasarim-1/"><img src="gorsel/tasarim-1-masaustu.webp" alt="1. tasarımın ana sayfası, masaüstü görünümü" width="1440" height="900" fetchpriority="high"><div class="tel" aria-hidden="true"><img src="gorsel/tasarim-1-mobil.webp" alt="" width="390" height="844"></div><a href="tasarim-1/" aria-label="1. tasarımı aç" tabindex="-1"></a></div>
+  <div class="yazi"><h2><small>Tasarım 1</small>Cephe</h2><p>Ana sayfa altı şirketi bir bina cephesi gibi yan yana dizer. Büyük fotoğraf, keskin kenar, sakin kurumsal dil.</p>
+    <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>46 proje, 6 şirket, 2 iştirak</li><li>Çizilen ve yapılan bina karşılaştırması</li></ul>
+    <a class="dugme" href="tasarim-1/">Tasarımı incele</a><a class="ing" href="tasarim-1/en/">İngilizce sürüm</a></div>
+</article>
+<ul class="sirada"><li><strong>Tasarım 2</strong><span>Sırada</span></li><li><strong>Tasarım 3</strong><span>Sırada</span></li></ul>
+</main>
+<footer>© 2026 Nex Yazılım</footer>
+<script>
+// Geniş ekranda afişin yerini sayfanın canlı hali alır
+addEventListener('load', () => { if (innerWidth < 900) return; document.querySelectorAll('[data-canli]').forEach(k => {
+  const f = document.createElement('iframe'); f.src = k.dataset.canli; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
+  const o = () => { f.style.transform = `scale(${k.clientWidth / 1440})`; }; o(); addEventListener('resize', o);
+  f.onload = () => setTimeout(() => f.classList.add('hazir'), 400); k.insertBefore(f, k.querySelector('.tel'));
+}); });
+</script>
+</body>
+</html>

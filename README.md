@@ -4,7 +4,7 @@
 
 | Tasarım | Klasör | Durum |
 |---|---|---|
-| 1 · Cephe | `tasarim-1/` | hazırlanıyor |
+| 1 · Cephe | `tasarim-1/` | sunuma hazır, 91 sayfa × 2 dil |
 | 2 | `tasarim-2/` | sırada |
 | 3 | `tasarim-3/` | sırada |
 
@@ -31,3 +31,19 @@ python3 -m http.server 4173
 ## Kaynaklar
 
 İçerik; toplantı bilgi notundan (30.11.2026), mevcut siteden (sehreminigrup.com.tr) ve kurumsal katalogdan alındı.
+
+## Onay bekleyen içerik
+
+- **Başkanın mesajı:** Metin gelmedi. Katalogdaki, üç yönetim kurulu üyesinin imzasını taşıyan yazıdan derlendi ve Burhan Ersoy adıyla yayımlandı. Kendisinin onayı gerekir.
+- **Politikalar, Sanat, İş Sağlığı ve Güvenliği:** Metinler taslaktır (`taslak: true`).
+- **Yapı sayfasındaki restorasyon, Global sayfasındaki ithalat/ihracat açıklamaları:** kısa taslak metinler.
+- **Balıkesir ofisi:** Adres gelmedi, Marmara OSB yazıldı. İstanbul ve Balıkesir'de genel cep numarası kullanıldı.
+- **Devam eden projeler:** Marmara OSB, Gelin Damat, Burdur GES ve ACS Marmara tesisi "devam ediyor" varsayıldı.
+- **Burdur GES gücü:** Haberde 50 MWm, katalogda 116 MWe geçiyor. İki sayfada kaynaktaki hali duruyor.
+- **Düzeltilen site verileri:** Akyurt GES 42,18 ha yerine 4,22 ha; Tokat Hali 5.432,35 m² yerine 96.480 m²; Seddülbahir'in işvereni Kıyı Emniyeti.
+- **Görseller:** Katalogdaki rüzgâr, güneş, baraj, vakıf ve kariyer fotoğraflarının bir bölümü stok görünüyor; lisansı sorulmalı. Yönetim kurulu portreleri gelmedi.
+- **İngilizce metinler:** Çeviridir, şirket onayı gerekir.
+
+## Formlar
+
+İletişim ve kariyer formları sunucu gerektirmez; bilgileri e-posta uygulamasında hazır ileti olarak açar. Canlı sitede sunucu tarafı eklenmelidir.
