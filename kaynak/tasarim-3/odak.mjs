@@ -1,0 +1,20 @@
+// Kare çerçevede görselin hangi bölümü görünsün: yatay odak, yüzde. Yazılmayanlar ortadan kırpılır.
+export const ODAK = {
+  'acs-marmara-tesisi-2': 72, 'acs-marmara-tesisi-3': 40, 'akyurt-ges-2': 80, 'akyurt-ges-3': 100, 'avsa-adasi-iskelesi-1': 100, 'avsa-adasi-iskelesi-2': 100,
+  'avsa-adasi-iskelesi-3': 35, 'ayas-101-ges-3': 40, 'ayas-101-ges-4': 60, 'ayas-120-ges-2': 100, 'ayas-120-ges-3': 90, 'ayas-120-ges-4': 25, 'aybu-yasam-merkezi-1': 45,
+  'bandirma-iskelesi-1': 0, 'bandirma-iskelesi-2': 5, 'bandirma-iskelesi-3': 60, 'berat-hes-1': 0, 'berat-hes-2': 0, 'calta-ges-3': 100, 'cayirhan-ges-2': 60,
+  'cayirhan-ges-3': 60, 'cinarcik-iskelesi-1': 68, 'cinarcik-iskelesi-2': 100, 'cinarcik-iskelesi-3': 100, 'cinarcik-iskelesi-4': 100, 'elbistan-seker-fabrikasi-2': 90,
+  'elbistan-seker-fabrikasi-3': 5, 'elbistan-seker-fabrikasi-4': 100, 'elbistan-seker-fabrikasi-5': 100, 'emirdag-devlet-hastanesi-2': 45, 'enerji-5': 42, 'enerji-7': 90,
+  'eskihisar-feribot-iskelesi-2': 100, 'eskihisar-feribot-iskelesi-3': 20, 'etut-1': 10, 'etut-2': 55, 'gelin-damat-1': 36, 'gunyuzu-ges-2': 30, 'gunyuzu-ges-3': 65,
+  'gunyuzu-ges-4': 95, 'harem-iskelesi-2': 100, 'harem-iskelesi-3': 100, 'huyuk-devlet-hastanesi-1': 62, 'huyuk-devlet-hastanesi-2': 60, 'ic-mimari-1': 58, 'igne-ges-2': 60,
+  'igne-ges-3': 60, 'istinye-iskelesi-2': 75, 'istinye-iskelesi-3': 0, 'istinye-iskelesi-4': 55, 'istinye-iskelesi-5': 45, 'istinye-iskelesi-6': 70, 'kangal-res-2': 0,
+  'kangal-res-3': 95, 'kangal-res-4': 60, 'luleburgaz-adsm-5': 45, 'manavgat-biyogaz-2': 100, 'manavgat-biyogaz-3': 100, 'manavgat-biyogaz-4': 45,
+  'marmara-adasi-iskelesi-1': 0, 'marmara-adasi-iskelesi-2': 40, 'marmara-osb-5': 46, 'moran-hes-2': 80, 'moran-hes-3': 80, 'moran-hes-4': 95, 'ovacik-imar-plani-2': 0,
+  'ovacik-imar-plani-3': 10, 'ovacik-imar-plani-4': 30, 'ovacik-imar-plani-5': 70, 'pazarcik-devlet-hastanesi-1': 26, 'rtuk-istanbul-1': 40, 'rtuk-istanbul-4': 44,
+  'rtuk-istanbul-6': 56, 'samsun-canik-donusum-6': 60, 'sariyer-iskelesi-2': 0, 'sariyer-iskelesi-3': 0, 'sariyer-iskelesi-4': 45, 'sariyer-iskelesi-5': 60,
+  'sariyer-iskelesi-6': 65, 'sariyer-iskelesi-7': 0, 'sariyer-iskelesi-8': 80, 'seddulbahir-kilavuz-istasyonu-2': 65, 'seddulbahir-kilavuz-istasyonu-3': 30,
+  'seddulbahir-kilavuz-istasyonu-4': 0, 'silifke-kalesi-1': 72, 'silifke-kalesi-2': 40, 'sirkeci-feribot-iskelesi-2': 0, 'sungurlu-ges-3': 60, 'sungurlu-ges-4': 35,
+  'tokat-aile-hizmet-binasi-1': 26, 'tokat-aile-hizmet-binasi-2': 55, 'tokat-aile-hizmet-binasi-7': 40, 'tokat-hal-12': 95, 'tokat-hal-5': 30, 'tokat-hal-6': 60,
+  'topcular-feribot-iskelesi-2': 100, 'topcular-feribot-iskelesi-3': 0, 'topcular-feribot-iskelesi-4': 0, 'topcular-feribot-iskelesi-5': 15, 'vakif-2': 55,
+  'yenimahalle-bati-sitesi-2': 30, 'yenimahalle-bati-sitesi-3': 0, 'yenimahalle-bati-sitesi-4': 100, 'yenimahalle-bati-sitesi-5': 95,
+};

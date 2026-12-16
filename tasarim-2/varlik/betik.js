@@ -10,6 +10,7 @@ const ORTAK = (() => {
     const t = $('.kiyas-k', q), alt = +t.getAttribute('aria-valuemin'), us = +t.getAttribute('aria-valuemax');
     const koy = v => { v = Math.max(alt, Math.min(us, v)); q.style.setProperty('--x', v + '%'); t.setAttribute('aria-valuenow', Math.round(v)); };
     const yer = e => { const r = q.getBoundingClientRect(); koy((e.clientX - r.left) / r.width * 100); };
+    q.addEventListener('dragstart', e => e.preventDefault()); // yoksa tarayıcı görseli sürüklemeye başlayıp hareketi keser
     t.addEventListener('pointerdown', e => { t.setPointerCapture(e.pointerId); q.classList.add('surukle'); });
     t.addEventListener('pointermove', e => { if (t.hasPointerCapture(e.pointerId)) yer(e); });
     ['pointerup', 'pointercancel'].forEach(o => t.addEventListener(o, () => q.classList.remove('surukle')));

@@ -1,114 +1,131 @@
 import { sirketler, projeler, yatirimlar, sektorler, kategoriler, gorseller, kacis } from '../ortak.mjs';
-import { sayfa, iz, sahne, siluet, oran, cadde, gecis, ciftler, projeSiluet, yer, yazi, logo, metin, bag, foto, P, S } from './iskelet.mjs';
+import { sayfa, kapak, giris, uz, buyuyen, kare, ga, buyut, raf, kunye, kiyas, ciftler, yer, yazi, logo, metin, bag, bas, foto, ikon, P, S } from './iskelet.mjs';
 
 const cumle = (s, dil) => s.charAt(0) + s.slice(1).toLocaleLowerCase(dil === 'tr' ? 'tr' : 'en');
 const durumAd = { tamam: ['Tamamlandı', 'Completed'], devam: ['Devam ediyor', 'Ongoing'] };
 const sirali = Object.keys(kategoriler).flatMap(k => projeler.filter(p => p.kat === k));
+// Dizinde önce fotoğraflı işler, sonra plan işleri
+const vitrin = [...projeler].sort((a, c) => (gorseller[c.gorsel[0]].t === 'f') - (gorseller[a.gorsel[0]].t === 'f') || (foto(c).length > 2) - (foto(a).length > 2));
 
-// Dizin: 46 proje tek bir şehir silueti. Üzerine gelinen yapı açılır, süzgece uymayan yere çekilir
 function projeDizini(b) {
-  const { t, u, resim } = b, boy = [62, 84, 51, 96, 70, 44, 88, 58, 76, 100, 48, 66, 92, 54, 80];
+  const { t, u } = b, say = k => projeler.filter(p => p.kat === k).length;
   const ara = p => kacis([t(p.ad), p.resmi, p.il, p.ilce, p.isveren && t(p.isveren), p.yil, t(kategoriler[p.kat])].filter(Boolean).join(' '));
-  const say = k => projeler.filter(p => p.kat === k).length;
-  const govde = `<section class="pd" data-projeler>
-  <div class="pd-u gok-ogle"><header><h1>${t('Projeler', 'Projects')}</h1>
-  <form class="suz" role="search"><label class="al"><span>${t('Durum', 'Status')}</span><select name="durum"><option value="" data-say="${projeler.length}">${t('Tümü', 'All')}</option>${Object.entries(durumAd).map(([k, a]) => `<option value="${k}" data-say="${projeler.filter(p => p.durum === k).length}">${t(a)}</option>`).join('')}</select></label><label class="al"><span>${t('Proje, şehir ya da işveren', 'Project, city or client')}</span><input type="search" name="ara" autocomplete="off"></label></form></header>
-  <div class="pd-s" aria-hidden="true">${sirali.map((p, i) => `<a tabindex="-1" href="${u('projeler/' + p.slug)}" style="--b:${boy[(i * 7 + (i >> 3)) % 15]}%" data-ad="${kacis(t(p.ad))}" data-yer="${kacis(yazi(b, p))}"><img src="${b.src(p.gorsel[0], 1)}" alt="" width="${gorseller[p.gorsel[0]].w}" height="${gorseller[p.gorsel[0]].h}" style="background-color:${gorseller[p.gorsel[0]].c}" loading="lazy" decoding="async"></a>`).join('')}</div></div>
-  <div class="pd-z yer"><p class="pd-a" aria-hidden="true"><strong>${t(`${projeler.length} proje, tek ufuk çizgisi`, `${projeler.length} projects on one skyline`)}</strong><span>${t('Bir yapının üzerine gelin', 'Hover over a building')}</span></p>
-  <div class="pd-k" role="group" aria-label="${t('Kategori', 'Category')}"><button type="button" data-kat="" aria-pressed="true">${t('Tümü', 'All')}</button>${Object.entries(kategoriler).map(([k, a]) => `<button type="button" data-kat="${k}" aria-pressed="false">${t(a)} <small>${say(k)}</small></button>`).join('')}</div></div>
-  <div class="pd-l"><div class="pd-d"><p class="suz-s" role="status">${t(`${projeler.length} proje`, `${projeler.length} projects`)}</p><button type="button" class="bag" data-temizle hidden>${t('Süzgeci temizle', 'Clear filters')}</button></div>
-  <ul>${sirali.map(p => `<li data-d="${p.durum}" data-k="${p.kat}" data-a="${ara(p)}"><a href="${u('projeler/' + p.slug)}"><span class="pd-g">${resim(p.gorsel[0], { sizes: '(min-width:900px) 220px, 40vw' })}</span><span class="pd-n"><h2>${t(p.ad)}</h2><span>${yazi(b, p)}</span></span><small>${t(kategoriler[p.kat])}</small></a></li>`).join('')}</ul>
-  <div class="bos" hidden><p>${t('Bu seçime uyan proje yok.', 'No projects match this selection.')}</p><button type="button" class="dugme" data-temizle2>${t('Süzgeci temizle', 'Clear filters')}</button></div></div>
-</section>`;
-  return sayfa(b, { baslik: t('Projeler', 'Projects'), tanim: t(`Şehremini Grup’un ${projeler.length} projesi: sağlık, kıyı, enerji, sanayi, turizm ve kentsel dönüşüm.`, `${projeler.length} projects by Şehremini Grup in healthcare, coast, energy, industry, tourism and urban renewal.`), govde });
+  const govde = `<section class="pd" data-projeler><header><h1>${t('Projeler', 'Projects')}</h1>
+  <form class="suz" role="search"><label class="al al-a"><span class="gizli">${t('Proje, şehir ya da işveren ara', 'Search project, city or client')}</span>${ikon.ara}<input type="search" name="ara" autocomplete="off" placeholder="${t('Proje ya da şehir', 'Project or city')}"></label><label class="al"><span class="gizli">${t('Durum', 'Status')}</span><select name="durum"><option value="" data-say="${projeler.length}">${t('Tüm durumlar', 'Any status')}</option>${Object.entries(durumAd).map(([k, a]) => `<option value="${k}" data-say="${projeler.filter(p => p.durum === k).length}">${t(a)}</option>`).join('')}</select></label></form></header>
+  <div class="pd-k" role="group" aria-label="${t('Konu', 'Field')}"><button type="button" data-kat="" aria-pressed="true">${t('Tümü', 'All')}</button>${Object.entries(kategoriler).map(([k, a]) => `<button type="button" data-kat="${k}" aria-pressed="false">${t(a)} <small>${say(k)}</small></button>`).join('')}</div>
+  <div class="pd-d"><p class="suz-s" role="status">${t(`${projeler.length} proje`, `${projeler.length} projects`)}</p><button type="button" data-temizle hidden>${t('Süzgeci temizle', 'Clear filters')}</button></div>
+  <ul class="pd-l">${vitrin.map((p, i) => `<li data-d="${p.durum}" data-k="${p.kat}" data-a="${ara(p)}"><a href="${u('projeler/' + p.slug)}">${kare(b, p.gorsel[0], { v: 23, m: 46, oncelik: i < 4 })}<small>${t(kategoriler[p.kat])}</small><h2>${t(p.ad)}</h2><span>${[yer(p), p.yil].filter(Boolean).join(', ')}</span></a></li>`).join('')}</ul>
+  <div class="bos" hidden><p>${t('Bu seçime uyan proje yok.', 'No projects match this selection.')}</p><button type="button" class="dz" data-temizle2>${t('Süzgeci temizle', 'Clear filters')}</button></div></section>`;
+  return sayfa(b, { baslik: t('Projeler', 'Projects'), tanim: t(`Şehremini Grup’un ${projeler.length} projesi: sağlık, kıyı, enerji, sanayi, turizm ve kentsel dönüşüm.`, `${projeler.length} projects by Şehremini Grup in healthcare, coast, energy, industry, tourism and urban renewal.`), govde, iz: [[t('Projeler', 'Projects')]] });
 }
 
-// Künye: proje bilgileri tek listede
-function kunye(b, p) {
+// Çok fotoğraflı işlerin kapağı; k: koyu görsel, siyah sayfa. soz: sayfanın tek cümlesi, proje metninden
+const KAPAK = {
+  'rtuk-istanbul': { g: 'rtuk-istanbul-6', k: 1, odak: '50% 60%', soz: ['Daha ferah bir çalışma ortamı ve daha çok gün ışığı için açık ofis katları tasarlandı.', 'Open-plan floors were designed for a more spacious workplace and more daylight.'] },
+  'samsun-canik-donusum': { g: 'samsun-canik-donusum-1', soz: ['596 bina, 988 parsel ve 1.820 hak sahibi için yeni bir mahalle planı.', 'A new neighbourhood plan for 596 buildings, 988 parcels and 1,820 right holders.'] },
+  'marmara-osb': { g: 'marmara-osb-5', odak: '48% 60%', soz: ['2,2 milyon m² alana planlandı, 10 milyon m²’den fazla genişleme alanı var.', 'Planned on 2.2 million m², with room to expand by more than 10 million m².'] },
+  'tokat-aile-hizmet-binasi': { g: 'tokat-aile-hizmet-binasi-2', soz: ['Arsadaki tarihi kanal ve anıt ağaç korunacak şekilde tasarlandı.', 'Designed to protect the historic canal and the monumental tree on the plot.'] },
+  'pazarcik-devlet-hastanesi': { g: 'pazarcik-devlet-hastanesi-2', soz: ['125 yatak, 259 araçlık otopark ve helipist.', '125 beds, parking for 259 cars and a helipad.'] },
+  'silifke-kalesi': { g: 'silifke-kalesi-2', odak: '40% 60%', soz: ['Kaleye gelenler için ziyaretçi merkezi ve satış büfesi, süren kazılar için kazı evi.', 'A visitor centre and a kiosk for those who come to the castle, and an excavation house for the ongoing digs.'] },
+  'huyuk-devlet-hastanesi': { g: 'huyuk-devlet-hastanesi-2', soz: ['İki blokta 25 yataklı devlet hastanesi.', 'A 25-bed state hospital in two blocks.'] },
+  'tokat-hal': { g: 'tokat-hal-6', k: 1, odak: '50% 70%', soz: ['Dört belediyenin ortak hali: yaklaşık 300.000 m² alanda, 96.480 m² kapalı.', 'A market shared by four municipalities: about 300,000 m² of land, 96,480 m² enclosed.'] },
+  'aybu-yasam-merkezi': { g: 'aybu-yasam-merkezi-4', soz: ['Araçlar dış çeperde kalır, orta aks tamamen öğrencilere ayrılır.', 'Vehicles stay at the outer edge, so the central axis belongs entirely to students.'] },
+  'gelin-damat': { g: 'gelin-damat-1', k: 1, odak: '50% 100%', soz: ['19 yıllık birikim, ilk zincir marka düğün ve davet salonlarına dönüşüyor.', 'Nineteen years of experience becomes the first chain of branded wedding and event venues.'] },
+  'emirdag-devlet-hastanesi': { g: 'emirdag-devlet-hastanesi-2', soz: ['50 yatak, 150 araçlık otopark ve helipist.', '50 beds, parking for 150 cars and a helipad.'] },
+  'acs-marmara-tesisi': { g: 'acs-marmara-tesisi-2', k: 1, odak: '60% 100%', soz: ['5.000 m² net sanayi parselinde üretim ve ihracat odaklı tesis.', 'A production and export facility on a 5,000 m² net industrial plot.'] },
+  'luleburgaz-adsm': { g: 'luleburgaz-adsm-5', odak: '50% 100%', soz: ['20 ünitlik diş polikliniği, 300 yataklı devlet hastanesiyle aynı parselde.', 'A 20-unit dental clinic on the same plot as the 300-bed state hospital.'] },
+};
+
+// Öne çıkan üç bilgi: alan, kat, yıl ya da durum
+function ozler(b, p) {
+  const { t, i } = b, o = [];
+  if (p.alan) { const m = t(p.alan).match(/^([\d.,]+)\s*((?:milyon |million )?\S+)\s*(.*)$/); o.push([m[1].replace(/([.,]\d\d)$/, x => (m[1].replace(/\D/g, '').length > 5 ? '' : x)), m[2], m[3] || t('alan', 'area')]); }
+  const kat = p.kunye.find(([k]) => k[0] === 'Kat Adedi')?.[1][0].match(/^(\d?)B\+Z\+(\d)/);
+  if (kat) { const bd = +(kat[1] || 1); o.push([bd + 1 + +kat[2], '', bd > 1 ? t('kat, ikisi bodrum', 'storeys, two below ground') : t('kat, biri bodrum', 'storeys, one below ground')]); }
+  if (p.guc) { const [n, x] = p.guc.split(' '); o.push([i ? n.replace(',', '.') : n, x, t('güç', 'capacity')]); }
+  if (p.yil) o.push([p.yil, '', t('yıl', 'year')]);
+  return o.length < 2 ? '' : `<dl class="oz" style="--n:${o.length}">${o.map(([n, x, a]) => `<div><dt>${a}</dt><dd>${n}${x ? `<small>${x}</small>` : ''}</dd></div>`).join('')}</dl>`;
+}
+
+function kunyeL(b, p) {
   const { t, u } = b;
-  const K = [[t('Yer', 'Location'), yer(p)], [t('Yıl', 'Year'), p.yil], [t('Alan', 'Area'), p.alan && t(p.alan)], [t('Güç', 'Capacity'), p.guc], [t('İşveren', 'Client'), p.isveren && t(p.isveren)], [t('Kategori', 'Category'), `<a href="${u('projeler?kat=' + p.kat)}">${t(kategoriler[p.kat])}</a>`], [t('Durum', 'Status'), t(durumAd[p.durum])],
-    [t('Şirket', 'Company'), p.sirket.map(S).map(s => `<a href="${u('sirketler/' + s.slug)}">${t(s.ad)}</a>`).join(', ')], ...p.kunye.map(([k, v]) => [cumle(t(k), b.dil), t(v)]).filter(([, v]) => !p.alan || v !== t(p.alan))].filter(([, v]) => v);
-  return `<dl class="pk">${K.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  return [[t('Yer', 'Location'), yer(p)], [t('Yıl', 'Year'), p.yil], [t('Alan', 'Area'), p.alan && t(p.alan)], [t('Güç', 'Capacity'), p.guc && (b.i ? p.guc.replace(',', '.') : p.guc)], [t('İşveren', 'Client'), p.isveren && t(p.isveren)], [t('Konu', 'Field'), `<a href="${u('projeler?kat=' + p.kat)}">${t(kategoriler[p.kat])}</a>`], [t('Durum', 'Status'), t(durumAd[p.durum])],
+    [t('Şirket', 'Company'), p.sirket.map(S).map(s => `<a href="${u('sirketler/' + s.slug)}">${t(s.ad)}</a>`).join(', ')], ...p.kunye.map(([k, v]) => [cumle(t(k), b.dil), t(v)]).filter(([, v]) => !p.alan || v !== t(p.alan))];
 }
 
-// Önceki ve sonraki proje: zemine basan iki yapı
-function komsu(b, p) {
-  const { t, u, resim } = b, n = sirali.length, i = sirali.indexOf(p);
-  return `<nav class="pn" aria-label="${t('Diğer projeler', 'Other projects')}">${[sirali[(i - 1 + n) % n], sirali[(i + 1) % n]].map((q, j) => `<a href="${u('projeler/' + q.slug)}"><span class="pn-y"><small>${j ? t('Sonraki proje', 'Next project') : t('Önceki proje', 'Previous project')}</small><strong>${t(q.ad)}</strong><span>${yazi(b, q)}</span></span><span class="pn-g">${resim(q.gorsel[0], { sizes: '(min-width:900px) 26vw, 45vw' })}</span></a>`).join('')}</nav>`;
-}
-
-// Görselleri aynı zemin çizgisine basan sıralara böler; sıradaki genişlikler değişir, boylar siluet çizer
-const desen = { 1: [[1]], 2: [[1.5, 1]], 3: [[1.25, .8, 1]], 4: [[1.6, 1], [1, 1.45]], 5: [[1.5, 1], [.85, 1.25, 1]], 6: [[1.2, .8, 1], [1, 1.5, .75]], 7: [[1.6, 1], [.8, 1.2, 1], [1, 1.5]], 8: [[1.2, .8, 1], [1, 1.6], [.85, 1, 1.3]] };
-function sira(b, ad, l, n0 = 0) {
-  const { t, resim } = b, buyut = t('Görseli büyüt', 'Enlarge image'); let j = 0; const g = [];
-  while (l.length - j > 0) { const kalan = l.length - j, d = desen[Math.min(8, kalan)]; for (const r of d) { g.push(r.map(w => [l[j++], w])); } }
-  return g.map(r => `<div class="uf">${r.map(([g2, w]) => { const n = l.indexOf(g2) + n0 + 1; return `<button type="button" style="--w:${w}${r.length === 1 ? `;--gw:${Math.round(gorseller[g2].w * 1.15)}px;--or:${(gorseller[g2].w / gorseller[g2].h).toFixed(3)}` : ''}" data-buyut="${b.src(g2)}" aria-label="${buyut}: ${n}">${resim(g2, { sizes: r.length === 1 ? '(min-width:900px) 94vw, 100vw' : '(min-width:900px) 48vw, 100vw', alt: `${ad}, ${t('görsel', 'image')} ${n}` })}</button>`; }).join('')}</div>`).join('');
+function siradaki(b, p) {
+  const { t, u } = b, n = sirali.length, i = sirali.indexOf(p), on = sirali[(i - 1 + n) % n], so = sirali[(i + 1) % n];
+  return `<nav class="sn" aria-label="${t('Diğer projeler', 'Other projects')}"><a class="sn-a" href="${u('projeler/' + so.slug)}">${kare(b, so.gorsel[0], { v: 42, m: 92 })}<span><small>${t('Sıradaki proje', 'Next project')}</small><strong>${t(so.ad)}</strong><span>${yazi(b, so)}</span></span></a><p>${bag(u('projeler/' + on.slug), t(`Önceki: ${on.ad[0]}`, `Previous: ${on.ad[1]}`))}${bag(u('projeler'), t('Tüm projeler', 'All projects'))}</p></nav>`;
 }
 
 function proje(b, p) {
-  const { t, u, resim, i } = b, ad = t(p.ad), [ilk, ...devam] = p.metin[i], s = projeSiluet[p.slug];
-  const ft = foto(p), pafta = p.gorsel.filter(g => gorseller[g].t === 'p'), cift = ciftler[p.slug]?.map(x => `${p.slug}-${x}`) ?? [], buyut = t('Görseli büyüt', 'Enlarge image');
-  const izP = iz(b, [t('Projeler', 'Projects'), u('projeler')], [ad]);
-  const uzun = devam.length > 2 ? `<p>${devam[0]}</p><details class="ay"><summary>${t('Plan ve onay ayrıntıları', 'Planning details')}</summary>${devam.slice(1).map(m => `<p>${m}</p>`).join('')}</details>` : devam.map(m => `<p>${m}</p>`).join('');
-  const yz = ilk ? `<div class="pr-m"><p class="pr-i">${ilk}</p>${uzun ? `<div>${uzun}</div>` : ''}</div>` : '';
-  const levha = (g, n, oncelik) => `<button type="button" data-buyut="${b.src(g)}" aria-label="${buyut}: ${n + 1}">${resim(g, { oncelik, sizes: '(min-width:900px) 62vw, 100vw', alt: `${ad}, ${gorseller[g].t === 'p' ? t('plan paftası', 'plan sheet') : t('görsel', 'image')} ${n + 1}` })}</button>`;
-  let govde;
-  if (s) { // Bina gökyüzünde, künye toprağın içinde
-    const kalan = ft.filter(g => g !== s.g && !cift.includes(g));
-    govde = `<article class="pa" data-galeri>${sahne(b, { ...s, alt: ad, ic: `${izP}<h1>${ad}</h1>` })}<div class="pa-z yer">${kunye(b, p)}</div>${yz}
-  ${cift.length ? `<section class="pa-c"><h2>${t('Çizimden binaya', 'From drawing to building')}</h2>${gecis(b, p)}</section>` : ''}
-  ${kalan.length ? `<section class="pa-g"><h2 class="gizli">${t('Görseller', 'Images')}</h2>${sira(b, ad, kalan)}</section>` : ''}
-  ${pafta.length ? `<section class="pa-p"><h2>${t('Plan paftaları', 'Plan sheets')}</h2><div>${pafta.map((g, n) => levha(g, n)).join('')}</div></section>` : ''}</article>`;
-  } else if (pafta.length) { // Plan işleri: bilgi solda sabit, paftalar sağda üst üste
-    govde = `<article class="pb" data-galeri><div class="pb-y"><div>${izP}<h1>${ad}</h1>${yz}${kunye(b, p)}</div></div><div class="pb-g">${p.gorsel.map((g, n) => levha(g, n, !n)).join('')}</div></article>`;
-  } else { // Az görselli iş: yapı yere basar, künye yanında
-    const [a, ...kalan] = ft;
-    govde = `<article class="pc" data-galeri><div class="pc-u gok-${{ turizm: 'aksam', kiyi: 'ogle' }[p.kat] ?? 'sabah'}"><header>${izP}<h1>${ad}</h1></header><div class="pc-g">${levha(a, 0, true)}</div>${kunye(b, p)}</div>${yz}
-  ${kalan.length ? `<section class="pa-g">${sira(b, ad, kalan, 1)}</section>` : ''}</article>`;
+  const { t, u, i } = b, ad = t(p.ad), [ilk, ...devam] = p.metin[i], k = KAPAK[p.slug], n = p.gorsel.length;
+  const karet = (g, j, o) => buyut(b, g, j + 1, `${ad}, ${gorseller[g].t === 'p' ? t('plan paftası', 'plan sheet') : t('görsel', 'image')} ${j + 1}`, o);
+  const uzun = devam.length > 2 ? `<p>${devam[0]}</p><details class="ay"><summary>${t('Plan ve onay ayrıntıları', 'Planning details')}${ikon.asagi}</summary>${devam.slice(1).map(m => `<p>${m}</p>`).join('')}</details>` : devam.map(m => `<p>${m}</p>`).join('');
+  const K = kunye(b, kunyeL(b, p)), l = [], ek = { dugme: [t('Projeler', 'Projects'), u('projeler')] };
+  let govde, tema = 'acik';
+  if (k) { // Tam ekran kapak, öne çıkan sayılar, tek cümle, kare galeri
+    tema = k.k ? 'koyu' : 'acik';
+    const kalan = p.gorsel.filter(g => g !== k.g && !ciftler[p.slug]?.some(x => `${p.slug}-${x}` === g)), kz = ga(kalan.length);
+    if (ciftler[p.slug]) l.push(['cizim', t('Çizim ve bina', 'Design and building')]); if (kalan.length) l.push(['galeri', t('Görseller', 'Images')]); l.push(['kunye', t('Künye', 'Details')]);
+    govde = `${kapak(b, k.g, { h1: ad, alt2: yer(p) || t(kategoriler[p.kat]), acik: !k.k, odak: k.odak ?? '50% 70%', alt: ad })}${ozler(b, p)}
+<section class="yz"><p data-kelime>${t(k.soz)}</p></section>
+${ciftler[p.slug] ? `<section class="cb" id="cizim"><h2 class="b2-o">${t('Çizim ve bina', 'Design and building')}</h2>${kiyas(b, p)}</section>` : ''}
+<section class="${ciftler[p.slug] ? 'bl ' : ''}an ok"><p class="an-i">${ilk}</p><div>${uzun}</div></section>
+${kalan.length ? `<section class="bl" id="galeri" data-galeri><h2 class="gizli">${t('Görseller', 'Images')}</h2><div class="ga ${kz}">${kalan.map((g, j) => karet(g, j, { v: 50, m: 94 })).join('')}</div></section>` : ''}
+${K}`;
+  } else if (p.gorsel.some(g => gorseller[g].t === 'p')) { // Plan işleri: bilgi solda sabit, paftalar sağda
+    if (n > 1) l.push(['paftalar', t('Paftalar', 'Sheets')]); l.push(['kunye', t('Künye', 'Details')]);
+    govde = `<div class="pf"><div class="pf-y"><div><small>${t(kategoriler[p.kat])}</small><h1${uz(ad)}>${ad}</h1><p class="pf-n">${yazi(b, p)}</p>${ilk ? `<div class="ok"><p class="an-i">${ilk}</p>${uzun}</div>` : ''}</div></div><section class="pf-g ${n > 1 ? ga(n - 1) : ''}" id="paftalar" data-galeri><h2 class="gizli">${t('Paftalar ve görseller', 'Sheets and images')}</h2>${p.gorsel.map((g, j) => karet(g, j, { v: j ? 27 : 55, m: j ? 46 : 94, oncelik: !j })).join('')}</section></div>
+${K}`;
+  } else { // Tek fotoğraflı iş: yarısı fotoğraf, yarısı yazı
+    tema = 'koyu'; l.push(['kunye', t('Künye', 'Details')]);
+    const kalan = p.gorsel.slice(1);
+    govde = `<section class="tk" data-galeri><div class="tk-g">${karet(p.gorsel[0], 0, { v: 50, m: 94, oncelik: true })}</div><div class="tk-y"><small>${t(kategoriler[p.kat])}</small><h1${uz(ad)}>${ad}</h1><p class="pf-n">${yazi(b, p)}</p>${ilk ? `<div class="ok"><p class="an-i">${ilk}</p>${uzun}</div>` : ''}</div>${kalan.length ? `<div class="tk-k">${kalan.length === 1 ? K : ''}${kalan.map((g, j) => karet(g, j + 1, { v: 50, m: 94 })).join('')}</div>` : ''}</section>
+${kalan.length === 1 ? '' : K}`;
   }
-  return sayfa(b, { baslik: ad, tanim: (ilk || `${ad}, ${yer(p)}`).slice(0, 158), govde: govde + komsu(b, p), kapakGorsel: p.gorsel[0] });
+  return sayfa(b, { baslik: ad, tanim: (ilk || `${ad}, ${yer(p)}`).slice(0, 158), tema, govde: govde + siradaki(b, p), kapakGorsel: p.gorsel[0], yerel: { ad, l: l.map(([x, a]) => [a, '#' + x]), ...ek }, iz: [[t('Projeler', 'Projects'), u('projeler')], [ad]] });
 }
 
-// Yatırımlar: gökten toprağa inen altı katman; seçilen katman açılır
+// Yatırımlar: altı büyük ad; üzerine gelinenin fotoğrafı sağdaki karede
 function yatirimDizini(b) {
-  const { t, u, resim } = b;
-  const govde = `<section class="kt-y"><h1>${t('Altı alanda yatırım yapıyoruz', 'We invest in six fields')}</h1>
-<ul>${yatirimlar.map((y, i) => `<li><a href="${u('yatirimlar/' + y.slug)}"><span class="kt-g">${resim(y.g, { sizes: '(min-width:900px) 58vw, 100vw', oncelik: !i })}</span><span class="kt-m"><strong>${t(y.ad)}</strong><span>${t(y.ozet)}</span></span></a></li>`).join('')}</ul></section>`;
-  return sayfa(b, { baslik: t('Yatırımlar', 'Investments'), tanim: yatirimlar.map(y => t(y.ad)).join(', '), govde, sinif: 's-yatirim' });
+  const { t, u } = b;
+  const govde = `<section class="yd" data-liste><h1>${t('Altı alanda yatırım yapıyoruz', 'We invest in six fields')}</h1><ul>${yatirimlar.map((y, i) => `<li${i ? '' : ' class="on"'}><a href="${u('yatirimlar/' + y.slug)}">${kare(b, y.g, { v: 42, m: 92, oncelik: !i })}<span><strong>${t(y.ad)}</strong><small>${t(y.ozet)}</small></span></a></li>`).join('')}</ul></section>`;
+  return sayfa(b, { baslik: t('Yatırımlar', 'Investments'), tanim: yatirimlar.map(y => t(y.ad)).join(', '), govde, iz: [[t('Yatırımlar', 'Investments')]] });
 }
 
 function yatirim(b, y) {
-  const { t, u, resim } = b, n = yatirimlar.length, j = yatirimlar.indexOf(y);
+  const { t, u } = b, n = yatirimlar.length, j = yatirimlar.indexOf(y), yz = t(y.ad);
   const ilgili = (y.slug === 'insaat' ? ['gelin-damat', 'tokat-aile-hizmet-binasi', 'pazarcik-devlet-hastanesi', 'rtuk-istanbul'].map(P) : projeler.filter(p => y.kat.includes(p.kat) && foto(p).includes(p.gorsel[0]))).slice(0, 8);
-  const govde = `<article class="yt gok-${['sabah', 'aksam', 'ogle'][j % 3]}"><header>${iz(b, [t('Yatırımlar', 'Investments'), u('yatirimlar')], [t(y.ad)])}<h1>${t(y.ad)}</h1><p>${t(y.ozet)}</p></header><figure>${resim(y.g, { sizes: '(min-width:900px) 60vw, 100vw', oncelik: true })}</figure></article>
-<section class="yt-m">${metin(b, y.metin)}<div class="yt-s"><h2>${t('Bu alandaki şirketlerimiz', 'Our companies in this field')}</h2>${y.sirket.map(S).map(s => `<a href="${u('sirketler/' + s.slug)}"><span>${logo(b, s)}</span><strong>${t(s.ad)}</strong><small>${t(s.alan)}</small></a>`).join('')}</div></section>
-${y.adim ? `<section class="yt-a"><h2>${t('Arsadan ruhsata', 'From land to permit')}</h2><ol style="--n:${y.adim.length}">${y.adim.map((a, i) => `<li style="--i:${i}">${t(a)}</li>`).join('')}</ol></section>` : ''}
-${y.veri ? `<section class="yt-v yer"><h2>Marmara OSB</h2><dl>${y.veri.map(([a, e, c, f]) => `<div><dd>${t(a, e)}</dd><dt>${t(c, f)}</dt></div>`).join('')}</dl></section>` : ''}
-${ilgili.length ? cadde(b, ilgili, { baslik: t('İlgili projeler', 'Related projects'), gok: ['ogle', 'sabah', 'aksam'][j % 3], link: bag(u('projeler?kat=' + y.kat[0]), t(kategoriler[y.kat[0]])) }) : ''}
-<nav class="sn" aria-label="${t('Diğer yatırım alanları', 'Other investment fields')}">${[(j - 1 + n) % n, (j + 1) % n].map((k, i) => `<a href="${u('yatirimlar/' + yatirimlar[k].slug)}"><small>${i ? t('Sonraki alan', 'Next field') : t('Önceki alan', 'Previous field')}</small><strong>${t(yatirimlar[k].ad)}</strong></a>`).join('')}</nav>`;
-  return sayfa(b, { baslik: t(`${y.ad[0]} yatırımları`, `${y.ad[1]} investments`), tanim: t(y.ozet), govde, kapakGorsel: y.g });
+  const govde = `<section class="yt"><div><h1${uz(yz)}>${yz}</h1><p>${t(y.ozet)}</p></div>${kare(b, y.g, { v: 50, m: 94, oncelik: true })}</section>
+<section class="mt">${metin(b, y.metin)}</section>
+${y.adim ? `<section class="ban">${bas(t('Arsadan ruhsata', 'From land to permit'))}<ol class="rq rq-5">${y.adim.map((a, i) => `<li><b aria-hidden="true">${i + 1}</b><span>${t(a)}</span></li>`).join('')}</ol></section>` : ''}
+${y.veri ? `<section class="ban">${bas('Marmara OSB', bag(u('projeler/marmara-osb'), t('Projeyi inceleyin', 'View the project')))}<dl class="rq rq-k">${y.veri.map(([a, e, c, f]) => `<div><dt>${t(c, f)}</dt><dd>${t(a, e)}</dd></div>`).join('')}</dl></section>` : ''}
+<section class="bl">${bas(t('Bu alandaki şirketlerimiz', 'Our companies in this field'))}<ul class="ysk">${y.sirket.map(S).map(s => `<li><a href="${u('sirketler/' + s.slug)}"><span>${logo(b, s)}</span><strong>${t(s.ad)}</strong><small>${t(s.alan)}</small></a></li>`).join('')}</ul></section>
+${ilgili.length ? raf(b, ilgili, { baslik: t('İlgili projeler', 'Related projects'), link: y.slug === 'insaat' ? bag(u('projeler'), t('Tüm projeler', 'All projects')) : bag(u('projeler?kat=' + y.kat[0]), t(kategoriler[y.kat[0]])) }) : ''}
+<nav class="oy" aria-label="${t('Diğer yatırım alanları', 'Other investment fields')}">${[(j - 1 + n) % n, (j + 1) % n].map((k, i) => `<a href="${u('yatirimlar/' + yatirimlar[k].slug)}"><small>${i ? t('Sonraki alan', 'Next field') : t('Önceki alan', 'Previous field')}</small><strong>${t(yatirimlar[k].ad)}</strong></a>`).join('')}</nav>`;
+  return sayfa(b, { baslik: t(`${y.ad[0]} yatırımları`, `${y.ad[1]} investments`), tanim: t(y.ozet), govde, kapakGorsel: y.g, iz: [[t('Yatırımlar', 'Investments'), u('yatirimlar')], [yz]],
+    yerel: { ad: t('Yatırımlar', 'Investments'), h: u('yatirimlar'), l: yatirimlar.map(x => [t(x.ad), u('yatirimlar/' + x.slug), x === y]) } });
 }
 
-// Sektörler: dört sütun, dört gökyüzü
-const sg = { gayrimenkul: ['samsun-canik-donusum-6', 'sabah', .7], turizm: ['gelin-damat-1', 'gece', .18], sanayi: ['marmara-osb-5', 'ogle', .46], teknoloji: ['enerji-5', 'aksam', .2, ';--k:58vw;--s:50svh'] };
+// Sektörler: tek ekran, alttaki düğmelerle değişen dört tam ekran sahne
+const sahne = { gayrimenkul: ['samsun-canik-donusum-6', '60% 60%'], turizm: ['mandarin-oriental-kurucesme-1', '50% 60%'], sanayi: ['marmara-osb-1', '50% 60%'], teknoloji: ['enerji-6', '50% 80%'] };
 function sektorDizini(b) {
   const { t, u } = b;
-  const govde = `<h1 class="gizli">${t('Sektörler', 'Sectors')}</h1><div class="sk">${sektorler.map(s => { const [g, gok, x, ek = ''] = sg[s.slug]; return `<a class="gok-${gok}" href="${u('sektorler/' + s.slug)}" style="--o:${oran(g)};--mx:${x}${ek}"><span class="sk-y"><strong>${t(s.ad)}</strong><span>${t(s.ozet)}</span></span><span class="sk-g">${siluet(b, g, { oncelik: true, sizes: '(min-width:900px) 80vw, 170vw' })}</span></a>`; }).join('')}</div>`;
-  return sayfa(b, { baslik: t('Sektörler', 'Sectors'), tanim: sektorler.map(s => t(s.ad)).join(', '), govde, sinif: 's-sektor' });
+  const govde = `<section class="se ko"><h1 class="gizli">${t('Sektörler', 'Sectors')}</h1>${sektorler.map((s, i) => `<div class="se-p" role="tabpanel" id="se-${s.slug}" aria-labelledby="sd-${s.slug}"${i ? ' hidden' : ''}>${b.resim(sahne[s.slug][0], { odak: sahne[s.slug][1], oncelik: !i, sizes: '(max-aspect-ratio:1/1) 200vw, 100vw' })}<div><h2>${t(s.ad)}</h2><p>${t(s.ozet)}</p><a class="dz" href="${u('sektorler/' + s.slug)}">${t('Sektörü inceleyin', 'Explore the sector')}</a></div></div>`).join('')}
+<div class="se-d" role="tablist" aria-label="${t('Sektörler', 'Sectors')}">${sektorler.map((s, i) => `<button type="button" role="tab" id="sd-${s.slug}" aria-controls="se-${s.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t(s.ad)}</button>`).join('')}</div></section>`;
+  return sayfa(b, { baslik: t('Sektörler', 'Sectors'), tanim: sektorler.map(s => t(s.ad)).join(', '), govde, tema: 'koyu', iz: [[t('Sektörler', 'Sectors')]] });
 }
 
-const ss = {
-  gayrimenkul: { g: 'samsun-canik-donusum-1', gok: 'sabah', cek: .02, mw: 2, mx: .5 }, turizm: { g: 'gelin-damat-1', gok: 'gece', cek: .01, mw: 1.7, mx: .12 },
-  sanayi: { g: 'tokat-hal-7', gok: 'ogle', cek: .02, mw: 2.6, mx: .75 }, teknoloji: { g: 'burdur-ges-1', gok: 'aksam', cek: .05, mw: 2, mx: .6 },
-};
+const skapak = { gayrimenkul: ['samsun-canik-donusum-5', 0, '50% 70%'], turizm: ['mandarin-oriental-kurucesme-1', 1, '50% 70%'], sanayi: ['tokat-hal-10', 0, '50% 80%'], teknoloji: ['ayas-120-ges-1', 1, '50% 90%'] };
 function sektor(b, s) {
-  const { t, u } = b, hepsi = projeler.filter(p => s.kat.includes(p.kat)), gor = hepsi.filter(p => foto(p).includes(p.gorsel[0])).sort((a, c) => (projeSiluet[a.slug]?.g === ss[s.slug].g) - (projeSiluet[c.slug]?.g === ss[s.slug].g) || foto(c).length - foto(a).length).slice(0, 7);
-  const govde = `${sahne(b, { ...ss[s.slug], alt: '', ic: `${iz(b, [t('Sektörler', 'Sectors'), u('sektorler')], [t(s.ad)])}<h1>${t(s.ad)}</h1>` })}
-<section class="se"><p class="pr-i">${t(s.metin)}</p></section>
-${cadde(b, gor, { baslik: t('Bu sektörden projeler', 'Projects in this sector'), gok: ss[s.slug].gok === 'gece' ? 'aksam' : ss[s.slug].gok })}
-${hepsi.length > gor.length ? `<section class="se-l yer"><h2>${t(`Listenin tamamı: ${hepsi.length} proje`, `Full list: ${hepsi.length} projects`)}</h2><ul>${hepsi.map(p => `<li><a href="${u('projeler/' + p.slug)}"><strong>${t(p.ad)}</strong><span>${yazi(b, p)}</span></a></li>`).join('')}</ul></section>` : ''}
-<nav class="sr" aria-label="${t('Diğer sektörler', 'Other sectors')}"><h2>${t('Diğer sektörler', 'Other sectors')}</h2><ul>${sektorler.filter(x => x !== s).map(x => `<li><a href="${u('sektorler/' + x.slug)}"><span>${t(x.ozet)}</span><strong>${t(x.ad)}</strong></a></li>`).join('')}</ul></nav>`;
-  return sayfa(b, { baslik: t(`${s.ad[0]}, sektörler`, `${s.ad[1]}, sectors`), tanim: t(s.ozet), govde, kapakGorsel: s.g });
+  const { t, u } = b, [g, k, odak] = skapak[s.slug], hepsi = projeler.filter(p => s.kat.includes(p.kat)), gor = hepsi.filter(p => foto(p).includes(p.gorsel[0])).sort((a, c) => foto(c).length - foto(a).length).slice(0, 8);
+  const govde = `${kapak(b, g, { h1: t(s.ad), alt2: t(s.ozet), acik: !k, odak })}
+<section class="mt"><p>${t(s.metin)}</p></section>
+${raf(b, gor, { baslik: t('Bu sektörden projeler', 'Projects in this sector') })}
+${hepsi.length > gor.length ? `<section class="bl">${bas(t(`Listenin tamamı: ${hepsi.length} proje`, `Full list: ${hepsi.length} projects`))}<ul class="kb">${hepsi.map(p => `<li><a href="${u('projeler/' + p.slug)}"><span>${t(p.ad)}</span><strong>${yazi(b, p)}${ikon.sag}</strong></a></li>`).join('')}</ul></section>` : ''}<div class="bl"></div>`;
+  return sayfa(b, { baslik: t(`${s.ad[0]}, sektörler`, `${s.ad[1]}, sectors`), tanim: t(s.ozet), govde, tema: k ? 'koyu' : 'acik', kapakGorsel: s.g, iz: [[t('Sektörler', 'Sectors'), u('sektorler')], [t(s.ad)]],
+    yerel: { ad: t('Sektörler', 'Sectors'), h: u('sektorler'), l: sektorler.map(x => [t(x.ad), u('sektorler/' + x.slug), x === s]) } });
 }
 
 export const rotalar = () => [['projeler', projeDizini], ...projeler.map(p => ['projeler/' + p.slug, proje, p]), ['yatirimlar', yatirimDizini], ...yatirimlar.map(y => ['yatirimlar/' + y.slug, yatirim, y]), ['sektorler', sektorDizini], ...sektorler.map(s => ['sektorler/' + s.slug, sektor, s])];

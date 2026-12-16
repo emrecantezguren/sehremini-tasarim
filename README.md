@@ -6,17 +6,17 @@
 |---|---|---|
 | 1 · Cephe | `tasarim-1/` | sunuma hazır, 91 sayfa × 2 dil |
 | 2 · Pafta | `tasarim-2/` | sunuma hazır, 91 sayfa × 2 dil |
-| 3 · Ufuk | `tasarim-3/` | sunuma hazır, 91 sayfa × 2 dil |
+| 3 · Vitrin | `tasarim-3/` | sunuma hazır, 91 sayfa × 2 dil |
 
 ## Yapı
 
 - `ortak/veri/` iki dilli (TR/EN) içerik: şirketler, projeler, haberler, kurumsal metinler
 - `ortak/gorsel/` optimize edilmiş görseller (`ad-1.webp` büyük, `ad-1-k.webp` küçük)
-- `ortak/veri/konum.mjs`, `turkiye.json`, `kure.json`, `kure-ufuk.json` harita verisi (sınırlar: Natural Earth, kamu malı)
-- `ortak/siluet/` gökyüzü ayrılmış bina görselleri (3. tasarım), ölçüleri `ortak/veri/siluet.json` içinde
+- `ortak/veri/konum.mjs`, `turkiye.json`, `kure.json`, `kure-genis.json` harita verisi (sınırlar: Natural Earth, kamu malı)
 - `ortak/logo/` grup ve şirket logoları
 - `kaynak/ortak-betik.js` 2. tasarımdan itibaren ortak davranışlar: seçim kutusu, karşılaştırma, görsel büyütme, form, arama
 - `kaynak/tasarim-N/` her tasarımın şablonları, stil ve betikleri
+- `kaynak/tasarim-3/odak.mjs` paftaların kare çerçevede hangi bölümünün görüneceği
 - `tasarim-N/` üretilen site (elle düzenlenmez)
 
 ## Üretme

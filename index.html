@@ -22,7 +22,7 @@ h1 { font-size: clamp(2.2rem, 5vw, 5rem); font-stretch: 112%; font-weight: 560; 
 .on a { position: absolute; inset: 0; z-index: 2; }
 .yazi { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 48px); } .yazi h2 { font-size: clamp(1.9rem, 3vw, 3rem); font-stretch: 112%; font-weight: 560; letter-spacing: -.025em; line-height: 1.08; } .yazi h2 small { display: block; font-size: 1rem; letter-spacing: 0; font-weight: 500; font-stretch: 100%; color: var(--celik); margin-bottom: 8px; } .yazi > p { margin-top: 16px; } .yazi ul { margin: 20px 0 32px; } .yazi li { border-top: 1px solid var(--cizgi); padding: 10px 0; }
 .dugme { margin-top: auto; align-self: flex-start; background: var(--amber); font-weight: 600; padding: 17px 30px; line-height: 1.2; transition: background .25s, color .25s; } .dugme:hover { background: var(--komur); color: #fff; } .ing { margin-top: 18px; align-self: flex-start; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.kart + .kart { margin-top: clamp(20px, 2.6vw, 44px); }
+.kart:last-child .tel { border-color: #3a3a3d; } .kart + .kart { margin-top: clamp(20px, 2.6vw, 44px); }
 main { padding-bottom: clamp(56px, 8vw, 120px); }
 footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; color: var(--celik); font-size: .95rem; }
 @media (max-width: 1199px) { .kart { grid-template-columns: 1fr; } }
@@ -48,8 +48,8 @@ footer { border-top: 1px solid var(--cizgi); padding: 24px var(--kenar) 32px; co
 </article>
 <article class="kart">
   <div class="on" data-canli="tasarim-3/"><img src="gorsel/tasarim-3-masaustu.webp" alt="3. tasarımın ana sayfası, masaüstü görünümü" width="1440" height="900" loading="lazy"><div class="tel" aria-hidden="true"><img src="gorsel/tasarim-3-mobil.webp" alt="" width="390" height="844" loading="lazy"></div><a href="tasarim-3/" aria-label="3. tasarımı aç" tabindex="-1"></a></div>
-  <div class="yazi"><h2><small>Tasarım 3</small>Ufuk</h2><p>Sayfa gökyüzü, menü zemindir. Binalar kendi fotoğrafından ayrılıp ufka basar, gökyüzü şirketten şirkete sabahtan geceye döner.</p>
-    <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>46 proje tek bir şehir siluetinde</li><li>Menü ekranın altında, panelleri yerden yükselir</li></ul>
+  <div class="yazi"><h2><small>Tasarım 3</small>Vitrin</h2><p>Siyah, beyaz ve gri bir arayüz, renkli fotoğraflar. Kapaklar tam ekran, sayfa içindeki fotoğraflar hep aynı kare çerçevede.</p>
+    <ul><li>91 sayfa, Türkçe ve İngilizce</li><li>Kaydırdıkça çizim gerçek binaya dönüşür</li><li>Altı şirketin sayfası ayrı düzende</li></ul>
     <a class="dugme" href="tasarim-3/">Tasarımı incele</a><a class="ing" href="tasarim-3/en/">İngilizce sürüm</a></div>
 </article>
 </main>
