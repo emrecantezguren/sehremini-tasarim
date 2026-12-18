@@ -40,7 +40,8 @@ export function baglam(dil, yol) {
   const resim = (id, { alt = '', sizes = '100vw', sinif = '', oncelik = false, odak = '' } = {}) => {
     const g = gorseller[id];
     if (!g) throw new Error('Görsel yok: ' + id);
-    const set = g.k < g.w ? ` srcset="${src(id, 1)} ${g.k}w, ${src(id)} ${g.w}w" sizes="${sizes}"` : '';
+    const boy = sizes === '100vw' ? '(max-aspect-ratio: 3/4) 220vw, 100vw' : sizes;
+    const set = g.k < g.w ? ` srcset="${src(id, 1)} ${g.k}w, ${src(id)} ${g.w}w" sizes="${boy}"` : '';
     const st = `background-color:${g.c}` + (odak ? `;object-position:${odak}` : '');
     return `<img src="${src(id)}"${set} width="${g.w}" height="${g.h}" alt="${kacis(alt)}"${sinif ? ` class="${sinif}"` : ''} style="${st}"${oncelik ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   };

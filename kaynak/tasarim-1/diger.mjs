@@ -64,7 +64,7 @@ function iletisim(b) {
   const harita = o => `https://www.google.com/maps?q=${encodeURIComponent(o.harita)}&hl=${b.dil}&z=${o.slug === 'balikesir' ? 10 : 15}&output=embed`;
   const govde = `${iz(b, [t('İletişim', 'Contact')])}
 <section class="il"><h1>${t('İletişim', 'Contact')}</h1>
-  <div class="il-o"><div role="tablist" aria-label="${t('Ofisler', 'Offices')}">${IL.ofisler.map((o, i) => `<button type="button" role="tab" id="o-${o.slug}" aria-controls="p-${o.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t(o.ad)}</button>`).join('')}</div>
+  <div class="il-o"><div role="tablist" aria-label="${t('Ofisler', 'Offices')}">${IL.ofisler.map((o, i) => `<button type="button" role="tab" id="o-${o.slug}" aria-controls="p-${o.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${(([sh, ...e]) => `${sh}<span class="sek-e"> ${e.join(' ')}</span>`)(t(o.ad).split(' '))}</button>`).join('')}</div>
   ${IL.ofisler.map((o, i) => `<div class="il-p" role="tabpanel" id="p-${o.slug}" aria-labelledby="o-${o.slug}"${i ? ' hidden' : ''}><address><span>${o.adres}</span>${o.tel.map(x => `<a href="tel:${x.replace(/ /g, '')}">${x}</a>`).join('')}<a class="bag" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.harita)}" target="_blank" rel="noopener">${t('Yol tarifi al', 'Get directions')}</a></address><div class="harita"><iframe title="${kacis(t(o.ad))} ${t('haritası', 'map')}" ${i ? 'data-src' : 'src'}="${kacis(harita(o))}" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>`).join('')}</div>
 </section>
 <section class="iki il-f"><div><h2>${t('Hangi konuda?', 'What is it about?')}</h2><ul class="birim">${IL.birimler.map(([a, e]) => `<li>${t(a)}<a href="mailto:${e}">${e}</a></li>`).join('')}</ul></div>

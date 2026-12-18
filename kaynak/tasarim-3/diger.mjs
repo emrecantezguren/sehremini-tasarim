@@ -69,7 +69,7 @@ function iletisim(b) {
   const { t } = b;
   const gmap = o => `https://www.google.com/maps?q=${encodeURIComponent(o.harita)}&hl=${b.dil}&z=${o.slug === 'balikesir' ? 10 : 15}&output=embed`;
   const govde = `<section class="il" data-harita-sekme><h1>${t('İletişim', 'Contact')}</h1>
-  <div class="sek" role="tablist" aria-label="${t('Ofisler', 'Offices')}">${IL.ofisler.map((o, i) => `<button type="button" role="tab" id="o-${o.slug}" aria-controls="p-${o.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${t(o.ad)}</button>`).join('')}</div>
+  <div class="sek" role="tablist" aria-label="${t('Ofisler', 'Offices')}">${IL.ofisler.map((o, i) => `<button type="button" role="tab" id="o-${o.slug}" aria-controls="p-${o.slug}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${(([sh, ...e]) => `${sh}<span class="sek-e"> ${e.join(' ')}</span>`)(t(o.ad).split(' '))}</button>`).join('')}</div>
   ${IL.ofisler.map((o, i) => `<div class="il-p" role="tabpanel" id="p-${o.slug}" aria-labelledby="o-${o.slug}"${i ? ' hidden' : ''}><address><p>${o.adres}</p>${o.tel.map(x => `<a class="il-t" href="tel:${x.replace(/ /g, '')}">${x}</a>`).join('')}<a class="dz" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.harita)}" target="_blank" rel="noopener">${t('Yol tarifi al', 'Get directions')}</a></address><div class="kap kr"><iframe title="${kacis(t(o.ad))} ${t('haritası', 'map')}" ${i ? 'data-src' : 'src'}="${kacis(gmap(o))}" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>`).join('')}
 </section>
 <section class="fo" id="yazin"><form class="form" data-posta="${IL.birimler[0][1]}" novalidate><h2>${t('Bize yazın', 'Write to us')}</h2>

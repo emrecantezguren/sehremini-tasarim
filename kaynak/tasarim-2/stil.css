@@ -207,3 +207,33 @@ button.p { display: block; width: 100%; height: 100%; } button.p:hover, button.p
 @media (min-width: 640px) and (max-width: 1099px) { .antet address { grid-column: span 4; } .ya a { grid-template-columns: 200px 1fr; } }
 @media (max-width: 639px) { .hr-l { gap: 7px; } .hr-l button { padding: 0 13px; } .antet > * { padding: 18px; } .kiyas figcaption { padding: 7px 12px; font-size: .95rem; } .kiyas-k { width: 50px; height: 50px; margin: -25px 0 0 -21px; } .ya a { gap: 18px; } }
 @media (min-width: 640px) and (max-width: 1099px) { .plan, .plan-a, .plan-y, .plan-k { aspect-ratio: calc(var(--men) * 1.7); } }
+/* Dar telefonlar: 320–400 px */
+@media (max-width: 400px) {
+  .logo svg { width: 118px; } .lej-e { padding-right: 6px; } .dil > * { min-width: 34px; } .lej-e .ikon-d, .menu-d { width: 44px; height: 44px; }
+}
+@media (max-width: 639px) {
+  .ks-k.on { height: auto; min-height: 380px; } .ks-k.on .ks-y { position: relative; left: auto; bottom: auto; width: auto; padding: clamp(86px, 26vw, 104px) 22px 26px; }
+}
+/* Satır sonunda tek kelime kalmasın; uzun paragraflar okunur genişlikte dursun */
+:where(h1, h2, h3, h4, p, li, dd, dt, blockquote, figcaption) { text-wrap: pretty; }
+.pr-m p, .kt li, .hb li, .po li, .po p, .ac-o p { max-width: 72ch; }
+.il-h [aria-selected=true]:hover span { background: var(--murekkep); }
+button:not(:disabled), summary, [role=tab] { cursor: pointer; }
+@media (max-width: 400px) { .vk .p-y h2 { font-size: 1.4rem; } .vk .p-y .vk-m { margin: 10px 0 12px; font-size: .95rem; line-height: 1.5; } }
+/* Telefonda pafta yazıları sağ kenara yapışmasın */
+@media (max-width: 639px) {
+  .p-y { max-width: min(var(--myw), calc(100% - var(--myl) - 18px)); }
+  .p-logo .p-y, .p-vl .p-y { width: min(var(--myw), calc(100% - var(--myl) - 18px)); }
+}
+@media (max-width: 400px) {
+  .ya a { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; } .ya strong { font-size: 1.3rem; }
+  .ks-k button { padding: 0 20px; font-size: 1.22rem; }
+}
+@media (hover: hover) {
+  .lej-e .ikon-d { border-radius: 50%; transition: background .2s; } .lej-e .ikon-d:hover { background: var(--su); }
+  .ks-k:not(.on) button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+  .pr-m summary:hover { color: var(--sinir); }
+}
+/* Başlık satırları dengeli kırılsın */
+:where(h1, h2, h3) { text-wrap: balance; }
+:where(.an-c p) { text-wrap: balance; }
