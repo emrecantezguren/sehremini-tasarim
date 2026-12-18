@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { sirketler, istirakler, projeler, surdurulebilirlik, kacis } from '../ortak.mjs';
-import { sayfa, kapak, giris, buyuyen, kare, buyut, serit, raf, kunye, digerleri, sirketGorsel, logo, metin, bag, bas, ikon, P, S } from './iskelet.mjs';
+import { sayfa, kapak, giris, buyuyen, kare, buyut, serit, raf, kunye, digerleri, sirketGorsel, sirketKutu, logo, metin, bag, bas, ikon, P, S } from './iskelet.mjs';
 
 const kure = JSON.parse(fs.readFileSync(new URL('../../ortak/veri/kure-genis.json', import.meta.url)));
 
@@ -56,7 +56,7 @@ function enerji(b, s) {
 ${tanit(b, s)}
 <section class="en-r"><p><strong style="background-image:linear-gradient(rgb(0 0 0/.26),rgb(0 0 0/.26)),url(${b.src('enerji-6')})">~700 MWe</strong><span>${t('gücünde enerji yatırımına hizmet verdik', 'of energy investment served to date')}</span></p></section>
 <section class="ko en-t" id="santraller">${bas(t('Hizmet verdiğimiz büyük santraller', 'Major plants we have served'))}<ol>${[...s.tesisler].sort((x, y) => sayi(y) - sayi(x)).map(x => `<li style="--p:${(sayi(x) / 128).toFixed(3)}"><b>${yaz(x).split(' ')[0]}<small>${yaz(x).split(' ')[1]}</small></b><div><strong>${t(x[0])}</strong><span>${t(x[1])}, ${x[3]}</span></div><i aria-hidden="true"></i></li>`).join('')}</ol></section>
-<section class="ban" id="hizmetler" style="margin-top:0">${bas(t('Arsadan şebekeye altı iş', 'Six tasks from land to grid'))}<ol class="rq rq-3">${s.hizmetler.map((h, i) => `<li><b aria-hidden="true">${i + 1}</b><span>${t(h.ad)}</span></li>`).join('')}</ol></section>
+<section class="ban" id="hizmetler" style="margin-top:0"><div class="rs"><div class="rs-b"><h2>${t('Arsadan şebekeye altı iş', 'Six tasks from land to grid')}</h2></div><ol class="rq rq-c rq-n">${s.hizmetler.map((h, i) => `<li><b aria-hidden="true">${String(i + 1).padStart(2, '0')}</b><span>${t(h.ad)}</span></li>`).join('')}</ol></div></section>
 ${raf(b, ['burdur-ges', 'ayas-101-ges', 'ayas-120-ges', 'kangal-res', 'igne-ges', 'manavgat-biyogaz', 'moran-hes'].map(P), { baslik: t('Enerji projeleri', 'Energy projects'), id: 'projeler', link: bag(u('projeler?kat=enerji'), t(`${isler.length} projenin tamamı`, `All ${isler.length} projects`)) })}
 ${kimlik(b, s, [[t('Hizmet verilen güç', 'Capacity served'), '~700 MWe']])}` };
 }
@@ -100,7 +100,7 @@ function sirket(b, s) {
   const { t, u } = b, { tema, l, govde } = cizim[s.kisa](b, s);
   return sayfa(b, { baslik: t(s.ad), tanim: t(s.ozet), tema, sinif: 's-' + s.kisa, kapakGorsel: sirketGorsel[s.kisa], iz: [[t('Şirketler', 'Companies'), u('sirketler')], [t(s.ad)]],
     yerel: { ad: t(s.ad), l: l.map(([i, a]) => [a, '#' + i]), dugme: [t('İletişim', 'Contact'), u('iletisim')] },
-    govde: govde + digerleri(b, t('Grubun diğer şirketleri', 'Other group companies'), sirketler.filter(x => x !== s).map(x => [u('sirketler/' + x.slug), t(x.ad), t(x.alan)])) });
+    govde: govde + digerleri(b, t('Grubun diğer şirketleri', 'Other group companies'), sirketler.filter(x => x !== s).map(x => [u('sirketler/' + x.slug), t(x.ad), t(x.alan), sirketKutu[x.kisa]])) });
 }
 
 export const rotalar = () => [['sirketler', dizin], ...sirketler.map(s => ['sirketler/' + s.slug, sirket, s])];

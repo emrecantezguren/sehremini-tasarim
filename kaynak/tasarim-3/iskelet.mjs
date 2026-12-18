@@ -15,6 +15,7 @@ export const ikon = {
 };
 
 export const sirketGorsel = { proje: 'huyuk-devlet-hastanesi-1', yapi: 'ic-mimari-1', enerji: 'enerji-5', acs: 'acs-marmara-tesisi-2', global: 'tokat-hal-6', enr: 'enr-1' };
+export const sirketKutu = { proje: ['huyuk-devlet-hastanesi-1', '62% 100%'], yapi: ['ic-mimari-1', '58% 100%'], enerji: ['enerji-5', '42% 100%'], acs: ['acs-marmara-tesisi-2', '58% 100%'], global: ['tokat-hal-6', '60% 100%'], enr: ['enr-1', '50% 100%'] };
 export const kurumsalSayfalar = [
   ['hakkimizda', ['Hakkımızda', 'Who we are'], 'emirdag-devlet-hastanesi-2', ['Altı şirketin kuruluş sırası ve gruptaki yeri', 'How the six companies came together']],
   ['misyon-vizyon', ['Misyon, vizyon, hedefler', 'Mission, vision, goals'], 'silifke-kalesi-1', ['Neyi, neden yaptığımız', 'What we do and why']],
@@ -60,7 +61,7 @@ export const serit = (b, li, { sinif = '', geri, ileri } = {}) => `<div class="r
 export const raf = (b, liste, { baslik, link = '', id = '' }) => `<section class="bl"${id ? ` id="${id}"` : ''}>${bas(baslik, link)}${serit(b, liste.map(p => `<li class="rf-p"><a href="${b.u('projeler/' + p.slug)}">${kare(b, p.gorsel[0], { v: 32, m: 80 })}<span class="rf-y"><small>${b.t(kategoriler[p.kat])}</small><strong>${b.t(p.ad)}</strong></span></a></li>`).join(''))}</section>`;
 
 export const kunye = (b, l, id = 'kunye') => `<section class="bl" id="${id}">${bas(b.t('Künye', 'Details'))}<dl class="kn">${l.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
-export const digerleri = (b, baslik, l) => `<nav class="bl dg" aria-label="${baslik}">${bas(baslik)}<ul style="--n:${l.length}">${l.map(([h, ad, alt]) => `<li><a href="${h}"><strong>${ad}</strong><span>${alt}</span></a></li>`).join('')}</ul></nav>`;
+export const digerleri = (b, baslik, l) => `<nav class="bl dg" aria-label="${baslik}">${bas(baslik)}<ul style="--n:${l.length}">${l.map(([h, ad, alt, g]) => `<li><a href="${h}"${g ? ' class="dg-f"' : ''}>${g ? `<span class="kap">${ham(b, g[0], { v: 24, m: 66, odak: g[1] })}</span>` : ''}<strong>${ad}</strong><span>${alt}</span></a></li>`).join('')}</ul></nav>`;
 
 // Çizilen ile yapılanı aynı karede karşılaştırma
 export const ciftler = { 'tokat-aile-hizmet-binasi': [1, 7], 'rtuk-istanbul': [7, 8], 'pazarcik-devlet-hastanesi': [1, 11] };
